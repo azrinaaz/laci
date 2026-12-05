@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laci</title>
+<meta name="description" content="A drawer for the posts worth keeping.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--scale:1;--fold:4;color-scheme:dark;
+--bg:#000;--ink:#f3f3f3;--mut:#8a8a8a;--faint:#7d7d7d;--line:#262626;--line2:#2e2e2e;--surf:#111;--surf2:#1a1a1a;--av:#2b2b2b;--avink:#cfcfcf;--inv:#f3f3f3;--invink:#000;--dim:rgba(0,0,0,.62);--danger:#ff8a8a;--mark:#3d3d3d;
+--c-blue:#8ea2ff;--c-green:#6fd3a0;--c-orange:#ffa36e;--c-purple:#c9a2ff;--c-pink:#ff8fc0;--c-teal:#5fd0d6;--c-yellow:#f2cc5a;--c-grey:#a0a0a0}
+:root[data-mode=light]{color-scheme:light;
+--bg:#fff;--ink:#101010;--mut:#6b6b6b;--faint:#8a8a8a;--line:#e6e6e6;--line2:#dcdcdc;--surf:#f4f4f4;--surf2:#fff;--av:#ebebeb;--avink:#444;--inv:#101010;--invink:#fff;--dim:rgba(0,0,0,.35);--danger:#c3263a;--mark:#e2e2e2;
+--c-blue:#3f5bff;--c-green:#1a9d63;--c-orange:#e0661f;--c-purple:#8a4fe0;--c-pink:#d63d86;--c-teal:#0f8fa3;--c-yellow:#b88a00;--c-grey:#6b6b6b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px * var(--scale));height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+input,textarea,select{font-size:1rem;background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:0 12px;min-height:46px;width:100%;outline:none}
+textarea{padding:10px 12px;resize:vertical;min-height:96px;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+svg{display:block;flex:none}
+.serif{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:400}
+#root{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.hdr{flex:none;display:flex;flex-direction:column;align-items:center;padding:10px 16px 4px;border-bottom:1px solid var(--line)}
+.hdr .wm{font-size:30px;line-height:1;overflow:hidden;max-height:34px;transition:max-height .2s,opacity .2s}
+.hdr.small .wm{max-height:0;opacity:0}
+.ttl{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem;min-height:40px;padding:0 10px}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;display:inline-block}
+.bigt{padding:18px 20px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.bigt h1{margin:0;font-size:40px;line-height:1}
+.sub{padding:0 20px 14px;color:var(--mut);font-size:.9rem;flex:none}
+.bar{flex:none;display:flex;align-items:center;padding:8px 8px 4px;gap:4px;border-bottom:1px solid var(--line)}
+.bar .t{flex:1;text-align:center;font-weight:600;font-size:1.05rem}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none}
+.ib:active{background:var(--surf)}
+nav.tabs{flex:none;display:flex;justify-content:space-around;align-items:center;height:64px;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+nav.tabs button{width:56px;height:48px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:12px}
+nav.tabs .plus{width:62px;background:var(--surf2);border:1px solid var(--line2);border-radius:14px}
+.badge{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--inv);color:var(--invink);font:700 11px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg)}
+article.post{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.prow{display:flex;gap:12px}
+.lcol{display:flex;flex-direction:column;align-items:center;width:36px;flex:none}
+.tline{width:2px;flex:1;background:var(--line2);margin-top:6px;border-radius:1px;min-height:10px}
+.av{width:36px;height:36px;border-radius:18px;background:var(--av);color:var(--avink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none;text-transform:uppercase}
+.av.s{width:28px;height:28px;font-size:11px}
+.you{width:26px;height:26px;border-radius:13px;background:var(--inv);color:var(--invink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;text-transform:uppercase}
+.meta{display:flex;align-items:baseline;gap:6px;font-size:.95rem}
+.meta b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta span{color:var(--mut);font-size:.88rem;white-space:nowrap}
+.meta .when{margin-left:auto}
+.txt{font-size:.95rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--fold);overflow:hidden}
+.more{color:var(--mut);font-weight:600;font-size:.88rem;padding:6px 0 2px;display:none}
+.more.on{display:inline-block}
+.linkbox{margin-top:8px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--avink)}
+.linkbox span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{font-size:.82rem;color:var(--mut);margin-top:6px}
+.shots{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{width:132px;height:168px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);flex:none;scroll-snap-align:start;background:var(--surf)}
+.note{display:flex;gap:12px;margin-top:2px}
+.note .nc{flex:1}
+.note .nl{font-size:.88rem;color:var(--mut)}
+.note .nl b{color:var(--ink);font-weight:600}
+.acts{display:flex;align-items:center;gap:2px;margin-top:2px}
+.acts .fd{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--mut);margin-right:auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acts .ib{width:40px;height:40px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row .grow{flex:1;min-width:0}
+.row .t1{font-size:.95rem;font-weight:600}
+.row .t2{font-size:.82rem;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:12px;background:var(--inv);color:var(--invink);font-weight:600;font-size:1rem;text-decoration:none;flex:none}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{min-height:38px;font-size:.88rem;padding:0 14px;border-radius:10px}
+.btn.dis{background:var(--line2);color:var(--mut);pointer-events:none}
+.btn.danger{color:var(--danger)}
+.btn:active{transform:translateY(1px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surf);min-height:42px;padding:0 14px;border-radius:21px;font-size:.92rem;font-weight:500}
+.chip.on{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.chip.ghost{background:transparent;border-style:dashed;color:var(--mut)}
+.mchips{display:flex;gap:6px;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line2);min-height:36px;padding:0 12px;border-radius:18px;font-size:.88rem;font-weight:500}
+.lbl{font-size:.82rem;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.field{display:flex;flex-direction:column;gap:6px}
+.form{padding:14px 16px 28px;display:flex;flex-direction:column;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:visible}
+.st img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
+.st .x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:13px;border:2px solid var(--bg);background:var(--inv);color:var(--invink);display:flex;align-items:center;justify-content:center;font-size:13px}
+.addst{aspect-ratio:3/4;border-radius:8px;border:1px dashed var(--line2);color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.82rem;font-weight:500}
+.pastebtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;background:var(--surf2);border:1px solid var(--line2);min-height:40px;font-weight:600;font-size:.88rem}
+.group{display:flex;flex-direction:column}
+.group .gt{font-size:.82rem;font-weight:600;color:var(--mut);padding:0 4px 8px}
+.group .gb{background:var(--surf);border-radius:16px;overflow:hidden}
+.group .gn{font-size:.82rem;color:var(--mut);padding:8px 4px 0;line-height:1.45}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;width:100%;text-align:left;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .grow{flex:1;min-width:0}
+.srow .t2{font-size:.82rem;color:var(--mut);line-height:1.4}
+.srow .val{color:var(--mut);font-size:.92rem;white-space:nowrap}
+.tog{flex:none;width:50px;height:30px;border-radius:15px;padding:3px;background:var(--line2);display:flex;justify-content:flex-start;transition:background .15s}
+.tog i{width:24px;height:24px;border-radius:12px;background:var(--mut);transition:transform .15s}
+.tog.on{background:var(--inv)}
+.tog.on i{background:var(--invink);transform:translateX(20px)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{flex:1;border-radius:9px;min-height:38px;font-size:.88rem;font-weight:500}
+.seg button.on{background:var(--inv);color:var(--invink);font-weight:600}
+.frow{display:flex;align-items:center;gap:14px;padding:0 20px;min-height:58px;border-top:1px solid var(--line);width:100%;text-align:left}
+.frow .n{flex:1;font-size:1.05rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .c{color:var(--mut);font-size:.95rem}
+.frow .lead{width:22px;display:flex;justify-content:center;flex:none}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 32px;gap:12px}
+.empty .et{font-size:30px;line-height:1.1}
+.empty .ed{color:var(--mut);font-size:.95rem;line-height:1.5;max-width:320px}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.banner .grow{flex:1;min-width:0}
+.stack3{display:flex;flex:none}
+.stack3 i{width:26px;height:26px;border-radius:13px;border:2px solid var(--bg);margin-left:-10px;display:block}
+.stack3 i:first-child{margin-left:0}
+.sect{padding:14px 16px 2px;font-size:.82rem;font-weight:600;color:var(--mut)}
+.dash{margin-top:8px;border:1px dashed var(--line2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.summary{margin:0 16px 6px;padding:14px 16px;border-radius:16px;background:var(--surf);display:flex;align-items:center;gap:14px}
+.summary .num{font-size:52px;line-height:.9}
+.segbar{display:flex;gap:3px;margin-top:8px}
+.segbar i{flex:1;height:4px;border-radius:2px;background:var(--line2)}
+.segbar i.on{background:var(--ink)}
+.prog{display:flex;gap:4px;padding:10px 16px 0;flex:none}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line2)}
+.prog i.done{background:var(--mut)}
+.prog i.on{background:var(--ink)}
+.foot{flex:none;display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
+.res{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+#layer{position:fixed;inset:0;pointer-events:none;z-index:20}
+.ov{position:absolute;inset:0;background:var(--dim);pointer-events:auto;animation:fade .15s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surf2);border-top:1px solid var(--line2);border-radius:22px 22px 0 0;max-height:88%;overflow-y:auto;pointer-events:auto;padding:8px 0 calc(18px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 6px}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px}
+.sheet .sh h2{margin:0;font-size:1.2rem;font-weight:600}
+.sheet .sb{padding:6px 16px 0;display:flex;flex-direction:column;gap:14px}
+.mrow{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;width:100%;text-align:left;border-top:1px solid var(--line);font-size:1rem;font-weight:500}
+.mrow.first{border-top:0}
+.mrow .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .c{color:var(--mut);font-size:.9rem}
+.box{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--surf)}
+.box.err{background:transparent;border:1px solid var(--danger)}
+.radio{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line2)}
+.radio.on{border-color:var(--ink);background:var(--surf)}
+.radio .rd{width:22px;height:22px;border-radius:11px;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.radio.on .rd{border-color:var(--ink)}
+.radio.on .rd::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--ink)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:40;display:none;justify-content:center;pointer-events:none}
+#toast .tb{background:var(--inv);color:var(--invink);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:auto;max-width:520px;width:100%;min-height:52px}
+#toast .tb span{flex:1;font-size:.92rem;font-weight:500}
+#toast .tb button{background:var(--invink);color:var(--inv);font-weight:600;font-size:.88rem;min-height:40px;padding:0 14px;border-radius:10px;white-space:nowrap}
+#toast.on{display:flex}
+.lb{position:absolute;inset:0;background:#000;pointer-events:auto;display:flex;flex-direction:column}
+.lb .imgs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .imgs::-webkit-scrollbar{display:none}
+.lb .imgs div{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb .lbt{display:flex;align-items:center;justify-content:space-between;padding:8px;color:#fff}
+.wrapc{max-width:640px;width:100%;margin:0 auto}
+.welcome{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:48px 24px 0}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.step .n{width:28px;height:28px;flex:none;border-radius:14px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:.88rem;font-weight:600}
+.vis{position:absolute;left:-9999px}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:700px){.sheet{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:24px;border-radius:22px;border:1px solid var(--line2)}@keyframes up{from{opacity:0}}}
+</style>
+</head>
+<body>
+<div id="root"><div class="empty" style="flex:1"><div class="serif" style="font-size:44px">Laci</div><div class="ed">Opening your laci…</div></div></div>
+<div id="layer"></div>
+<div id="toast" role="status"><div class="tb"><span></span><button type="button"></button></div></div>
+<input type="file" id="filePick" accept="image/*" multiple class="vis" aria-hidden="true" tabindex="-1">
+<input type="file" id="backupPick" accept=".json,application/json" class="vis" aria-hidden="true" tabindex="-1">
+<script>
+{
+'use strict';
+const VERSION = '1.0';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const DAY = 864e5;
+const COLORS = ['blue','green','orange','purple','pink','teal','yellow','grey'];
+const PLATS = ['Threads','X','Instagram','Facebook','TikTok','LinkedIn','YouTube','Reddit','Web'];
+const RX = [[/threads\.(net|com)$/,'Threads'],[/(^|\.)(x|twitter)\.com$/,'X'],[/instagram\.com$/,'Instagram'],[/(facebook\.com|fb\.watch)$/,'Facebook'],[/tiktok\.com$/,'TikTok'],[/linkedin\.com$/,'LinkedIn'],[/(youtube\.com|youtu\.be)$/,'YouTube'],[/reddit\.com$/,'Reddit']];
+
+/* ---------- icons ---------- */
+const P = {
+  home:'<path d="M4 10.5L12 4l8 6.5V20h-5v-6h-6v6H4z"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  drawer:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 13.5h4"/>',
+  inbox:'<path d="M4 13l2.5-7.5A2 2 0 018.4 4h7.2a2 2 0 011.9 1.5L20 13v5a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  down:'<path d="M6 9l6 6 6-6"/>', up:'<path d="M6 15l6-6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>', back:'<path d="M15 6l-6 6 6 6"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+  more:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+  img:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+  clip:'<rect x="7" y="4" width="10" height="4" rx="1.5"/><path d="M9 6H7a2 2 0 00-2 2v11a2 2 0 002 2h10a2 2 0 002-2V8a2 2 0 00-2-2h-2"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+  shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  dl:'<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  restore:'<path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7"/><path d="M4 4v4h4"/>',
+  layers:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',
+  arrowU:'<path d="M12 19V5M6 11l6-6 6 6"/>', arrowD:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+};
+const ic = (name, size = 22, sw = 1.9, extra = '') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${P[name]}</svg>`;
+const icFill = (name, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+const drawerArt = (w = 112) => `<svg width="${w}" height="${Math.round(w * .81)}" viewBox="0 0 128 104" role="img" aria-label="A drawer"><rect x="8" y="8" width="112" height="88" rx="14" fill="none" stroke="var(--line2)" stroke-width="2"/><rect x="18" y="20" width="92" height="30" rx="8" fill="var(--surf)" stroke="var(--ink)" stroke-width="2"/><rect x="18" y="58" width="92" height="30" rx="8" fill="var(--surf)" stroke="var(--line2)" stroke-width="2"/><rect x="52" y="32" width="24" height="6" rx="3" fill="var(--ink)"/><rect x="52" y="70" width="24" height="6" rx="3" fill="var(--line2)"/></svg>`;
+
+/* ---------- storage (IndexedDB, on this phone) ---------- */
+let idb;
+function dbOpen() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('laci', 1);
+    r.onupgradeneeded = () => { const d = r.result; for (const s of ['posts','folders','images']) d.createObjectStore(s, {keyPath:'id'}); d.createObjectStore('kv', {keyPath:'key'}); };
+    r.onsuccess = () => { idb = r.result; res(); };
+    r.onerror = () => rej(r.error);
+  });
+}
+const tx = (store, mode, fn) => new Promise((res, rej) => { const t = idb.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
+const dbAll = store => tx(store, 'readonly', s => s.getAll());
+const dbPut = (store, v) => tx(store, 'readwrite', s => { s.put(v); });
+const dbDel = (store, id) => tx(store, 'readwrite', s => { s.delete(id); });
+const dbGet = (store, id) => tx(store, 'readonly', s => s.get(id));
+const dbClear = store => tx(store, 'readwrite', s => { s.clear(); });
+
+const DEFAULTS = {name:'', theme:'system', scale:1, quickSaveTo:null, nudge:true, detectAuthor:true, remind:true, remindAt:3, skipDays:3, foldLines:4, numberParts:true, backupShots:true, backupEvery:30, lastBackup:0, backupSnooze:0, welcomed:false, sortedLog:[]};
+let posts = [], folders = [], S = {...DEFAULTS};
+async function saveSettings() { await dbPut('kv', {key:'settings', value:S}); }
+async function savePost(p) { p.updated = Date.now(); upsert(posts, p); await dbPut('posts', p); }
+async function saveFolder(f) { upsert(folders, f); await dbPut('folders', f); }
+function upsert(arr, o) { const i = arr.findIndex(x => x.id === o.id); if (i < 0) arr.push(o); else arr[i] = o; }
+
+/* images: stored as blobs, shown with object URLs */
+const urlCache = new Map();
+async function imgUrl(id) {
+  if (urlCache.has(id)) return urlCache.get(id);
+  const r = await dbGet('images', id);
+  if (!r) return '';
+  const u = URL.createObjectURL(r.blob); urlCache.set(id, u); return u;
+}
+async function shrink(file) {
+  const max = 1440;
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', .82));
+  } catch (e) { return file; }
+}
+async function addImages(files) {
+  const ids = [];
+  for (const f of files) { if (!f.type.startsWith('image/')) continue; const blob = await shrink(f); const id = uid(); await dbPut('images', {id, blob}); ids.push(id); }
+  return ids;
+}
+async function removeImages(ids) { for (const id of ids || []) { await dbDel('images', id); const u = urlCache.get(id); if (u) { URL.revokeObjectURL(u); urlCache.delete(id); } } }
+
+/* ---------- helpers ---------- */
+function parseLink(raw) {
+  const u = (raw || '').trim(); if (!u) return null;
+  const m = u.match(/https?:\/\/[^\s]+/i); if (!m) return null;
+  try {
+    const url = new URL(m[0]); const h = url.hostname.replace(/^(www|m|mobile)\./, '');
+    let platform = 'Web'; for (const [re, n] of RX) if (re.test(h)) { platform = n; break; }
+    let author = ''; const am = url.pathname.match(/\/@([\w.]+)/);
+    if (am) author = am[1]; else if (platform === 'X') { const s = url.pathname.split('/')[1]; if (s && !['i','home','search','intent','share'].includes(s)) author = s; }
+    return {url:url.href, platform, author, host:h};
+  } catch (e) { return null; }
+}
+const normUrl = u => { try { const x = new URL(u); return (x.hostname.replace(/^(www|m)\./,'').replace('threads.net','threads.com').replace('twitter.com','x.com') + x.pathname.replace(/\/+$/,'')).toLowerCase(); } catch (e) { return (u || '').toLowerCase(); } };
+const shortUrl = u => { try { const x = new URL(u); return (x.hostname.replace(/^www\./,'') + x.pathname).replace(/\/$/,''); } catch (e) { return u; } };
+const handle = a => (a || '').replace(/^@/, '');
+const initials = p => { const h = handle(p.author); if (!h) return (p.platform || 'W').slice(0, 1); const parts = h.split(/[._-]+/).filter(Boolean); return ((parts[0] || '')[0] + ((parts[1] || '')[0] || (parts[0] || '')[1] || '')).toUpperCase(); };
+const myInitial = () => (S.name.trim()[0] || 'Y').toUpperCase();
+const parts = t => (t || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+const live = () => posts.filter(p => !p.deleted);
+const folderOf = p => folders.find(f => f.id === p.folderId);
+const isUnsorted = p => !p.deleted && !folderOf(p);
+const snoozed = p => p.snoozeUntil && p.snoozeUntil > Date.now();
+const unsortedActive = () => live().filter(p => isUnsorted(p) && !snoozed(p));
+const sortedFolders = () => [...folders].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const fcolor = k => `var(--c-${COLORS.includes(k) ? k : 'grey'})`;
+const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + 's')}`;
+function rel(ts) {
+  if (!ts) return '';
+  const d = Date.now() - ts;
+  if (d < 6e4) return 'Just now'; if (d < 36e5) return Math.floor(d / 6e4) + 'm'; if (d < DAY) return Math.floor(d / 36e5) + 'h'; if (d < 7 * DAY) return Math.floor(d / DAY) + 'd';
+  const dt = new Date(ts), now = new Date();
+  return dt.toLocaleDateString('en-GB', dt.getFullYear() === now.getFullYear() ? {day:'numeric', month:'short'} : {day:'numeric', month:'short', year:'numeric'});
+}
+function ago(ts) { if (!ts) return 'never'; const d = Math.floor((Date.now() - ts) / DAY); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; }
+const fmtDate = ts => new Date(ts).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+function sortedThisWeek() { const t = Date.now() - 7 * DAY; return (S.sortedLog || []).filter(x => x > t).length; }
+async function logSorted() { const t = Date.now() - 60 * DAY; S.sortedLog = [...(S.sortedLog || []).filter(x => x > t), Date.now()]; await saveSettings(); }
+
+/* ---------- navigation state ---------- */
+let tab = 'home', filter = 'all', stack = [], searchQ = '', searchF = 'all', folderEdit = false;
+const top = () => stack[stack.length - 1];
+function hideToast() { $('#toast').classList.remove('on'); }
+function push(v) { hideToast(); stack.push(v); history.pushState({n: stack.length}, ''); render(); }
+function replaceTop(v) { stack[stack.length - 1] = v; render(); }
+let ignorePop = 0;
+function back() { if (stack.length) history.back(); }
+function closeTop() { const v = stack.pop(); if (v && v.onClose) v.onClose(v); ignorePop++; history.back(); }
+function clearStack() { const n = stack.length; stack.forEach(v => v.onClose && v.onClose(v)); stack = []; if (n) { ignorePop++; history.go(-n); } }
+window.addEventListener('popstate', () => { if (ignorePop) { ignorePop--; return; } if (stack.length) { const v = stack.pop(); if (v.onClose) v.onClose(v); render(); } });
+function setTab(t) { tab = t; if (t !== 'folders') folderEdit = false; render(); const sc = $('#main'); if (sc) sc.scrollTop = 0; }
+
+/* ---------- theme ---------- */
+const mq = matchMedia('(prefers-color-scheme: light)');
+function applyTheme() {
+  const mode = S.theme === 'system' ? (mq.matches ? 'light' : 'dark') : S.theme;
+  document.documentElement.dataset.mode = mode;
+  document.documentElement.style.setProperty('--scale', S.scale || 1);
+  document.documentElement.style.setProperty('--fold', S.foldLines || 4);
+  document.querySelector('meta[name=theme-color]').content = mode === 'light' ? '#ffffff' : '#000000';
+}
+mq.addEventListener ? mq.addEventListener('change', applyTheme) : mq.addListener(applyTheme);
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, label, fn, ms = 5000) {
+  const t = $('#toast'); t.querySelector('span').textContent = msg;
+  const b = t.querySelector('button'); b.textContent = label || ''; b.style.display = label ? '' : 'none';
+  b.onclick = () => { t.classList.remove('on'); if (fn) fn(); };
+  t.style.bottom = (tab && !stack.some(v => v.screen)) ? '' : 'calc(16px + env(safe-area-inset-bottom))';
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+/* ---------- pieces ---------- */
+function postCard(p, opts = {}) {
+  const f = folderOf(p), ps = parts(p.text), hasNote = !!p.note;
+  const textHtml = p.text
+    ? `<div class="txt clamp" data-open="${esc(p.id)}">${esc(p.text)}</div><button class="more${ps.length > 1 ? ' on' : ''}" data-open="${esc(p.id)}">Read more${ps.length > 1 ? ' · ' + ps.length + ' parts' : ''}</button>`
+    : (p.url ? `<div class="linkbox" data-open="${esc(p.id)}">${ic('link', 18)}<span>${esc(shortUrl(p.url))}</span></div>${!f ? '<div class="hint">Unsorted · only the link is saved</div>' : ''}` : '');
+  const shots = (p.shots || []).length ? `<div class="shots">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}">`).join('')}</div>` : '';
+  const who = handle(p.author) || (p.platform === 'Web' ? 'Saved link' : p.platform);
+  return `<article class="post">
+<div class="prow"><div class="lcol"><div class="av">${esc(initials(p))}</div>${hasNote ? '<div class="tline"></div>' : ''}</div>
+<div style="flex:1;min-width:0;padding-bottom:${hasNote ? 12 : 0}px">
+<div class="meta"><b>${esc(who)}</b><span>${esc(p.platform || '')}</span><span class="when">${esc(rel(p.created))}</span></div>
+${textHtml}${shots}
+${hasNote ? '' : actions(p)}
+</div></div>
+${hasNote ? `<div class="note"><div style="width:36px;display:flex;justify-content:center;flex:none"><div class="you">${esc(myInitial())}</div></div><div class="nc"><div class="nl"><b>You</b> · note</div><div class="txt">${esc(p.note)}</div>${actions(p)}</div></div>` : ''}
+</article>`;
+}
+function actions(p) {
+  const f = folderOf(p);
+  const fd = f ? `<span class="dot" style="background:${fcolor(f.color)}"></span>${esc(f.name)}` : `<span class="dot" style="background:var(--line2)"></span>Unsorted`;
+  const n = (p.shots || []).length;
+  return `<div class="acts"><span class="fd">${fd}${n ? ' · ' + plural(n, 'screenshot') : ''}</span>
+<button class="ib" data-act="star" data-id="${esc(p.id)}" aria-label="${p.star ? 'Unstar' : 'Star'}" aria-pressed="${!!p.star}">${p.star ? icFill('star', 20) : `<span style="color:var(--mut)">${ic('star', 20, 1.8)}</span>`}</button>
+${/^https:\/\//i.test(p.url || '') ? `<a class="ib" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open original post" style="color:var(--mut)">${ic('open', 20)}</a>` : ''}
+<button class="ib" data-act="menu" data-id="${esc(p.id)}" aria-label="More" style="color:var(--mut)">${ic('more', 20)}</button></div>`;
+}
+function nav() {
+  const n = unsortedActive().length;
+  const b = (t, name, label) => `<button data-tab="${t}" aria-label="${label}" style="color:${tab === t ? 'var(--ink)' : 'var(--faint)'}">${tab === t && (t === 'home') ? icFill(name, 26) : ic(name, 26, tab === t ? 2.3 : 1.9)}${t === 'unsorted' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`;
+  return `<nav class="tabs" aria-label="Main">${b('home', 'home', 'Home')}${b('search', 'search', 'Search')}<button class="plus" data-act="quick" aria-label="Save a post">${ic('plus', 24, 2)}</button>${b('folders', 'drawer', 'Folders')}${b('unsorted', 'inbox', 'Unsorted')}</nav>`;
+}
+const bigTitle = (t, right = '') => `<div class="bigt"><h1 class="serif">${t}</h1>${right}</div>`;
+const bar = (title = '', right = '<div style="width:44px"></div>') => `<div class="bar"><button class="ib" data-act="back" aria-label="Back">${ic('back', 22, 2.2)}</button><div class="t">${title}</div>${right}</div>`;
+const tog = (key, label) => `<button class="tog${S[key] ? ' on' : ''}" data-act="tog" data-key="${key}" role="switch" aria-checked="${!!S[key]}" aria-label="${esc(label)}"><i></i></button>`;
+const empty = (art, title, text, cta = '') => `<div class="empty">${art}<div class="et serif">${title}</div><div class="ed">${text}</div>${cta}</div>`;
+
+/* ---------- screens ---------- */
+function filteredFeed() {
+  let l = live();
+  if (filter === 'star') l = l.filter(p => p.star);
+  else if (filter !== 'all') l = l.filter(p => p.folderId === filter);
+  return l.sort((a, b) => b.created - a.created);
+}
+function filterLabel() {
+  if (filter === 'all') return 'All posts';
+  if (filter === 'star') return 'Starred';
+  const f = folders.find(x => x.id === filter); return f ? `<span class="dot" style="background:${fcolor(f.color)}"></span>${esc(f.name)}` : 'All posts';
+}
+function banners() {
+  let h = '';
+  const n = live().length;
+  const since = S.lastBackup || Math.min(...live().map(p => p.created), Date.now());
+  if (n && S.backupEvery && Date.now() - since > S.backupEvery * DAY && Date.now() > (S.backupSnooze || 0)) {
+    h += `<div class="banner"><div style="width:34px;height:34px;flex:none;border-radius:17px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">${ic('shield', 18, 1.8)}</div><div class="grow"><div style="font-weight:600;font-size:.95rem">Time for a backup</div><div style="font-size:.82rem;color:var(--mut)">${S.lastBackup ? 'Last one was ' + ago(S.lastBackup) : 'You haven’t backed up yet'}</div></div><button class="btn sec sm" data-act="go" data-v="backup">Back up</button><button class="ib" style="width:32px;margin-right:-8px;color:var(--mut)" data-act="snoozeBackup" aria-label="Remind me later">${ic('close', 16, 2)}</button></div>`;
+  }
+  const u = unsortedActive();
+  if (S.remind && u.length >= (S.remindAt || 3)) {
+    const oldest = Math.min(...u.map(p => p.created));
+    h += `<div class="banner"><div class="stack3"><i style="background:var(--av)"></i><i style="background:var(--line2)"></i><i style="background:var(--mark)"></i></div><div class="grow"><div style="font-weight:600;font-size:.95rem">${plural(u.length, 'post')} waiting to be sorted</div><div style="font-size:.82rem;color:var(--mut)">Oldest saved ${ago(oldest)}</div></div><button class="btn sec sm" data-act="sortAll">Sort now</button></div>`;
+  }
+  return h;
+}
+function homeScreen() {
+  const list = filteredFeed();
+  let body;
+  if (!live().length) body = empty(drawerArt(96), 'Your laci is empty', 'Tap + to save your first post. In Threads, tap Share on a post, then Laci or Copy link.', `<button class="btn sec" style="margin-top:8px" data-act="quick">Save a post</button>`);
+  else if (!list.length) body = filter === 'star'
+    ? empty(`<span style="color:var(--line2)">${ic('star', 72, 1.2)}</span>`, 'Nothing starred yet', 'Tap the star on a post to keep it here, close at hand.')
+    : empty(drawerArt(96), 'Nothing in here yet', 'Posts you file in this folder will show up here. Move one from a post’s … menu, or pick this folder while sorting.', unsortedActive().length ? `<button class="btn sec" style="margin-top:8px" data-act="go" data-v="tabUnsorted">Sort your ${plural(unsortedActive().length, 'unsorted post')}</button>` : '');
+  else body = list.map(p => postCard(p)).join('');
+  return `<div class="screen"><header class="hdr" id="hdr"><div class="wm serif">Laci</div><button class="ttl" data-act="switcher" aria-haspopup="true">${filterLabel()}<span style="color:var(--mut)">${ic('down', 14, 2.4)}</span></button></header>
+<main class="scroll" id="main"><div class="wrapc">${filter === 'all' ? banners() : ''}${body}</div></main>${nav()}</div>`;
+}
+function searchResults() {
+  const q = searchQ.trim().toLowerCase();
+  let res = '';
+  if (q || searchF !== 'all') {
+    let l = live();
+    if (searchF === 'Threads' || searchF === 'X') l = l.filter(p => p.platform === searchF);
+    if (searchF === 'note') l = l.filter(p => p.note); if (searchF === 'star') l = l.filter(p => p.star);
+    if (q) {
+      const tq = q.startsWith('#') ? q.slice(1) : null;
+      l = l.filter(p => tq ? (p.tags || []).some(t => t.toLowerCase() === tq) : [p.text, p.note, p.author, p.url, (p.tags || []).join(' '), folderOf(p)?.name].join(' ').toLowerCase().includes(q.replace(/^@/, '')));
+    }
+    l.sort((a, b) => b.created - a.created);
+    const hl = s => { const e = esc(s); if (!q || q.startsWith('#')) return e; const eq = esc(q.replace(/^@/, '')).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(eq, 'gi'), m => `<mark>${m}</mark>`); };
+    const linkOnly = live().filter(p => !p.text).length;
+    res = l.length ? `<div class="sub" style="padding-top:4px">${plural(l.length, 'post')} found</div>` + l.map(p => { const f = folderOf(p); let src = p.text || p.note || shortUrl(p.url || ''); const qq = q.replace(/^@/, ''); const at = qq && !q.startsWith('#') ? src.toLowerCase().indexOf(qq) : -1; if (at > 50) src = '…' + src.slice(at - 30); return `<button class="res" data-open="${esc(p.id)}"><div class="av">${esc(initials(p))}</div><div style="flex:1;min-width:0"><div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span></div><div class="txt" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${hl(src)}</div>${p.note && p.text ? `<div class="hint">Note: ${hl(p.note)}</div>` : ''}<div class="hint" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:${f ? fcolor(f.color) : 'var(--line2)'}"></span>${esc(f ? f.name : 'Unsorted')}</div></div></button>`; }).join('')
+      : empty(`<span style="color:var(--line2)">${ic('search', 72, 1.3)}</span>`, 'No posts match', 'Laci looks in the saved text, your notes, tags and @authors.' + (linkOnly ? ' Posts with only a link can’t be searched until you add text.' : ''), linkOnly ? `<button class="btn sec" style="margin-top:8px" data-act="go" data-v="tabUnsorted">Add text to ${plural(linkOnly, 'link-only post')}</button>` : '');
+  } else {
+    const tags = [...new Set(live().flatMap(p => p.tags || []))].slice(0, 30);
+    res = `<div class="sub" style="padding-top:8px">Search your saved text, notes, tags and @authors.</div>` + (tags.length ? `<div style="padding:0 16px" class="chips">${tags.map(t => `<button class="chip" data-act="tag" data-v="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : '');
+  }
+  return res;
+}
+function searchScreen() {
+  const chip = (v, t) => `<button class="chip${searchF === v ? ' on' : ''}" style="min-height:36px;flex:none" data-act="sf" data-v="${v}">${t}</button>`;
+  return `<div class="screen"><div class="wrapc" style="flex:none">${bigTitle('Search')}<div style="padding:4px 16px 12px;display:flex;flex-direction:column;gap:12px"><label style="display:flex;align-items:center;gap:10px;background:var(--surf);border-radius:14px;padding:0 14px;min-height:48px"><span class="vis">Search your laci</span><span style="color:var(--mut)">${ic('search', 18, 2)}</span><input id="q" type="search" value="${esc(searchQ)}" placeholder="Search text, notes, #tags, @authors" autocomplete="off" style="border:0;background:transparent;padding:0;min-height:46px"></label>
+<div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">${chip('all', 'All')}${chip('Threads', 'Threads')}${chip('X', 'X')}${chip('note', 'Has note')}${chip('star', 'Starred')}</div></div></div>
+<main class="scroll" id="main" style="border-top:1px solid var(--line)"><div class="wrapc" id="results">${searchResults()}</div></main>${nav()}</div>`;
+}
+function foldersScreen() {
+  const fs = sortedFolders(), L = live();
+  const cnt = id => L.filter(p => p.folderId === id).length;
+  const row = (lead, name, n, act, v) => `<button class="frow" data-act="${act}" data-v="${esc(v)}"><span class="lead">${lead}</span><span class="n">${name}</span><span class="c">${n}</span><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button>`;
+  const dot = c => `<span class="dot" style="width:10px;height:10px;border-radius:5px;background:${fcolor(c)}"></span>`;
+  let list;
+  if (folderEdit) {
+    list = fs.map((f, i) => `<div class="frow" style="gap:8px;padding:6px 12px 6px 16px"><button class="ib" data-act="fcolor" data-v="${esc(f.id)}" aria-label="Change colour">${dot(f.color).replace('10px;height:10px', '18px;height:18px').replace('border-radius:5px', 'border-radius:9px')}</button><input value="${esc(f.name)}" data-fname="${esc(f.id)}" aria-label="Folder name" style="flex:1;min-height:42px"><button class="ib" data-act="fup" data-v="${esc(f.id)}" aria-label="Move up" ${i ? '' : 'disabled style="opacity:.3"'}>${ic('arrowU', 18)}</button><button class="ib" data-act="fdel" data-v="${esc(f.id)}" aria-label="Delete folder" style="color:var(--danger)">${ic('trash', 19)}</button></div>`).join('') || '<div class="sub" style="padding-top:12px">No folders yet.</div>';
+  } else {
+    list = fs.map(f => row(dot(f.color), esc(f.name), cnt(f.id), 'openFolder', f.id)).join('');
+  }
+  return `<div class="screen"><div class="wrapc" style="flex:none"><div class="bigt"><h1 class="serif">Folders</h1><div style="display:flex;align-items:center;gap:2px"><button class="btn sec sm" style="border:0" data-act="fedit">${folderEdit ? 'Done' : 'Edit'}</button><button class="ib" data-act="go" data-v="settings" aria-label="Settings">${ic('gear', 24, 1.8)}</button></div></div><div class="sub">${plural(L.length, 'post')} in your laci</div></div>
+<main class="scroll" id="main"><div class="wrapc">
+${row(ic('layers', 22, 1.8), 'All posts', L.length, 'openFolder', 'all')}
+${row(ic('star', 22, 1.8), 'Starred', L.filter(p => p.star).length, 'openFolder', 'star')}
+${row(ic('inbox', 22, 1.8), 'Unsorted', L.filter(isUnsorted).length, 'go', 'tabUnsorted')}
+<div style="padding:22px 20px 8px;font-size:.82rem;font-weight:600;color:var(--mut);border-top:1px solid var(--line)">Your folders</div>
+${list}
+<button class="frow" style="color:var(--mut);border-bottom:1px solid var(--line)" data-act="newFolder"><span class="lead">${ic('plus', 22, 1.8)}</span><span class="n">New folder</span></button>
+</div></main>${nav()}</div>`;
+}
+function unsortedScreen() {
+  const all = live().filter(isUnsorted).sort((a, b) => b.created - a.created);
+  const active = all.filter(p => !snoozed(p));
+  const week = sortedThisWeek(), total = Math.min(20, week + active.length);
+  const head = `<div class="bigt"><h1 class="serif">Unsorted</h1>${active.length ? '<button class="btn sm" data-act="sortAll">Sort all</button>' : ''}</div>`;
+  if (!all.length) return `<div class="screen"><div class="wrapc" style="flex:none">${head}</div><main class="scroll" id="main">${empty(drawerArt(96), 'Nothing to sort', week ? `You sorted ${plural(week, 'post')} this week. Your laci is tidy.` : 'New posts you quick-save land here until you give them a folder.')}</main>${nav()}</div>`;
+  const summary = `<div class="summary"><div class="num serif">${active.length}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.95rem">waiting in your laci</div><div style="font-size:.82rem;color:var(--mut)">You sorted ${week} this week</div>${total ? `<div class="segbar">${Array.from({length: total}, (_, i) => `<i class="${i < Math.min(week, total) ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div></div>`;
+  const now = Date.now(), today = new Date().setHours(0, 0, 0, 0);
+  const groups = [['Today', all.filter(p => p.created >= today)], ['Earlier this week', all.filter(p => p.created < today && p.created >= now - 7 * DAY)], ['Older', all.filter(p => p.created < now - 7 * DAY)]];
+  const fs = sortedFolders();
+  const item = p => {
+    const body = p.text ? `<div class="txt" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px" data-open="${esc(p.id)}">${esc(p.text)}</div>`
+      : `<div class="dash">${p.url ? `<div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mut);padding:0 2px">${ic('link', 15)}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(shortUrl(p.url))}</span></div>` : ''}<div style="display:flex;gap:8px"><button class="pastebtn" data-act="upaste" data-id="${esc(p.id)}">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="ushot" data-id="${esc(p.id)}">${ic('img', 17, 1.8)}Screenshot</button></div></div>`;
+    const shots = (p.shots || []).length ? `<div class="shots" style="margin-top:8px">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}" style="width:88px;height:112px">`).join('')}</div>` : '';
+    const sn = snoozed(p) ? `<div class="hint">Skipped until ${fmtDate(p.snoozeUntil)}</div>` : '';
+    return `<article class="post" style="padding-bottom:14px"><div class="prow"><div class="av">${esc(initials(p))}</div><div style="flex:1;min-width:0">
+<div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span><button class="ib" style="width:32px;height:28px;margin:-4px -8px -4px 0;color:var(--mut)" data-act="menu" data-id="${esc(p.id)}" aria-label="More">${ic('more', 18)}</button></div>
+${body}${shots}${sn}
+<div style="font-size:.75rem;color:var(--mut);margin:12px 0 6px">File it in</div>
+<div class="mchips">${fs.map(f => `<button class="mchip" data-act="ufile" data-id="${esc(p.id)}" data-v="${esc(f.id)}"><span class="dot" style="width:7px;height:7px;background:${fcolor(f.color)}"></span>${esc(f.name)}</button>`).join('')}<button class="mchip" style="border-style:dashed;color:var(--mut)" data-act="ufilenew" data-id="${esc(p.id)}">+ New</button></div>
+</div></div></article>`;
+  };
+  return `<div class="screen"><div class="wrapc" style="flex:none">${head}</div><main class="scroll" id="main"><div class="wrapc">${summary}${groups.filter(g => g[1].length).map(g => `<div class="sect">${g[0]}</div>${g[1].map(item).join('')}`).join('')}</div></main>${nav()}</div>`;
+}
+function welcomeScreen() {
+  const step = (n, a, b) => `<div class="step"><div class="n">${n}</div><div style="flex:1"><div style="font-weight:600">${a}</div><div style="font-size:.9rem;color:var(--mut);line-height:1.45">${b}</div></div></div>`;
+  return `<div class="screen"><div class="welcome wrapc"><div style="align-self:center">${drawerArt(112)}</div><h1 class="serif" style="margin:22px 0 0;text-align:center;font-size:48px;line-height:1">Laci</h1><div style="text-align:center;color:var(--mut);margin:10px 0 28px;line-height:1.45">A drawer for the posts worth keeping.<br>Everything stays on this phone.</div>
+${step(1, 'Share or copy the link', 'In Threads or X, tap Share on a post, then choose Laci. Or tap Copy link.')}
+${step(2, 'Save it in a tap', 'It lands in Unsorted. No need to sort it right away.')}
+${step(3, 'Sort it later', 'Add the key text, a note and a folder when you have time.')}
+<button style="color:var(--mut);font-size:.9rem;padding:16px 0;text-align:center" data-act="go" data-v="restore">Moving from the old version? Restore a backup</button></div>
+<div class="foot" style="border:0"><button class="btn" style="flex:1" data-act="startSave">Save your first post</button></div></div>`;
+}
+
+/* pushed screens */
+function threadScreen(v) {
+  const p = posts.find(x => x.id === v.id); if (!p) return bar('Post') + empty('', 'Post not found', 'It may have been deleted.');
+  const ps = parts(p.text), f = folderOf(p);
+  const partHtml = ps.length ? ps.map((t, i) => `<div class="prow"><div class="lcol">${i === 0 ? `<div class="av">${esc(initials(p))}</div>` : '<div style="width:9px;height:9px;border-radius:5px;background:var(--line2);margin-top:6px"></div>'}${i < ps.length - 1 || p.note ? '<div class="tline" style="margin-top:4px"></div>' : ''}</div><div style="flex:1;min-width:0;padding-bottom:14px">${i === 0 ? `<div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span></div>` : ''}${ps.length > 1 && S.numberParts ? `<div style="font-size:.75rem;font-weight:600;color:var(--mut);margin-top:2px">${i + 1}/${ps.length}</div>` : ''}<div class="txt">${esc(t)}</div></div></div>`).join('')
+    : `<div class="prow"><div class="lcol"><div class="av">${esc(initials(p))}</div>${p.note ? '<div class="tline"></div>' : ''}</div><div style="flex:1;min-width:0;padding-bottom:14px"><div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span></div>${p.url ? `<div class="linkbox">${ic('link', 18)}<span>${esc(shortUrl(p.url))}</span></div><div class="hint">Only the link is saved. Tap Edit to add the text.</div>` : ''}</div></div>`;
+  const shots = (p.shots || []).length ? `<div class="shots" style="margin:4px 0 14px 48px">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}" style="width:160px;height:210px">`).join('')}</div>` : '';
+  const tags = (p.tags || []).length ? `<div class="chips" style="margin:0 0 12px 48px">${p.tags.map(t => `<span class="chip" style="min-height:30px;font-size:.82rem;padding:0 10px">#${esc(t)}</span>`).join('')}</div>` : '';
+  const note = p.note ? `<div class="note"><div style="width:36px;display:flex;justify-content:center;flex:none"><div class="you">${esc(myInitial())}</div></div><div class="nc"><div class="nl"><b>You</b> · note</div><div class="txt">${esc(p.note)}</div></div></div>` : '';
+  return `<div class="screen">${bar(ps.length > 1 ? 'Thread' : 'Post', `<button class="ib" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit">${ic('edit', 21, 1.8)}</button>`)}<main class="scroll" id="main"><div class="wrapc" style="padding:14px 16px 24px">${partHtml}${shots}${tags}${note}<div style="margin-left:${p.note ? 38 : 0}px">${actions(p)}</div><div class="hint" style="margin-top:10px">Saved ${fmtDate(p.created)}${f ? ' in ' + esc(f.name) : ' · Unsorted'}</div></div></main></div>`;
+}
+function detailsScreen(v) {
+  const d = v.draft, fs = sortedFolders();
+  const chip = (id, label, color) => `<button class="chip${(d.folderId || null) === id ? ' on' : ''}" data-act="dfolder" data-v="${esc(id || '')}">${color ? `<span class="dot" style="background:${fcolor(color)}"></span>` : ''}${esc(label)}</button>`;
+  const shots = [...d.shots.map(id => ({id})), ...d.newShots.map(id => ({id}))];
+  return `<div class="screen">${bar(v.isNew ? 'Add details' : 'Edit post', `<button class="btn sm" style="margin-right:4px" data-act="dsave">Done</button>`)}
+<main class="scroll" id="main"><div class="wrapc form">
+<label class="field"><span class="lbl">Link</span><input data-d="url" value="${esc(d.url)}" inputmode="url" placeholder="https://www.threads.com/@…" autocomplete="off"></label>
+<div class="two"><label class="field"><span class="lbl">Platform</span><select data-d="platform">${PLATS.map(x => `<option${x === d.platform ? ' selected' : ''}>${x}</option>`).join('')}</select></label><label class="field"><span class="lbl">Author</span><input data-d="author" value="${esc(d.author)}" placeholder="@username" autocomplete="off"></label></div>
+<label class="field"><span class="lbl"><span>Key text</span><span style="color:var(--faint)">Empty line = new thread part</span></span><textarea data-d="text" placeholder="Paste the part worth keeping" style="min-height:120px">${esc(d.text)}</textarea></label>
+<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="dpaste">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="dshot">${ic('img', 17, 1.8)}Screenshot</button></div>
+<label class="field"><span class="lbl">Your note</span><input data-d="note" value="${esc(d.note)}" placeholder="Why did you save this?" autocomplete="off"></label>
+<div class="field"><span class="lbl">Folder</span><div class="chips">${chip(null, 'Unsorted')}${fs.map(f => chip(f.id, f.name, f.color)).join('')}<button class="chip ghost" data-act="dnewfolder">+ New</button></div></div>
+<label class="field"><span class="lbl">Tags <span style="color:var(--faint)">separate with commas</span></span><input data-d="tags" value="${esc(d.tags)}" placeholder="prompting, tips" autocomplete="off"></label>
+<div class="field"><span class="lbl"><span>Screenshots</span><span style="color:var(--faint)">${shots.length} of 10</span></span><div class="sgrid">${shots.map((s, i) => `<div class="st"><img data-img="${esc(s.id)}" alt="Screenshot ${i + 1}"><button class="x" data-act="drmshot" data-v="${esc(s.id)}" aria-label="Remove screenshot ${i + 1}">✕</button></div>`).join('')}${shots.length < 10 ? `<button class="addst" data-act="dshot">${ic('img', 20, 1.8)}Add</button>` : ''}</div></div>
+<div class="srow" style="padding:0;border:0"><div class="grow">Star this post</div><button class="tog${d.star ? ' on' : ''}" data-act="dstar" role="switch" aria-checked="${!!d.star}" aria-label="Star this post"><i></i></button></div>
+</div></main></div>`;
+}
+function sortingScreen(v) {
+  const queue = v.queue, i = v.i, p = posts.find(x => x.id === queue[i]);
+  if (!p) return '';
+  const fs = sortedFolders();
+  return `<div class="screen"><div class="bar" style="border:0"><button class="ib" data-act="back" aria-label="Close sorting">${ic('close', 22, 2)}</button><div class="t serif" style="font-size:26px;font-weight:400">Sorting</div><div style="width:44px;text-align:center;color:var(--mut);font-size:.88rem">${i + 1} / ${queue.length}</div></div>
+<div class="prog">${queue.length <= 30 ? queue.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"></i>`).join('') : `<i class="on" style="flex:${i + 1}"></i><i style="flex:${queue.length - i - 1}"></i>`}</div>
+<main class="scroll" id="main"><div class="wrapc form" style="padding-top:18px">
+<div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:40px;height:40px;border-radius:20px">${esc(initials(p))}</div><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(handle(p.author) || p.platform)}</div><div style="font-size:.82rem;color:var(--mut)">${esc(p.platform)} · saved ${ago(p.created)}</div></div>${/^https:\/\//i.test(p.url || '') ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-weight:600;font-size:.9rem;text-decoration:none;padding:10px 4px">Open ↗</a>` : ''}</div>
+<label class="field"><span class="lbl">Key text</span><textarea id="sText" placeholder="Paste the part worth keeping">${esc(p.text || '')}</textarea></label>
+<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="spaste">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="sshot">${ic('img', 17, 1.8)}Screenshot${(p.shots || []).length ? ' (' + p.shots.length + ')' : ''}</button></div>
+<label class="field"><span class="lbl">Your note</span><input id="sNote" value="${esc(p.note || '')}" placeholder="Why did you save this?" autocomplete="off"></label>
+<div class="field"><span class="lbl">Tap a folder to file it${i < queue.length - 1 ? ' and go to the next' : ''}</span><div class="chips">${fs.map(f => `<button class="chip" data-act="sfile" data-v="${esc(f.id)}"><span class="dot" style="background:${fcolor(f.color)}"></span>${esc(f.name)}</button>`).join('')}<button class="chip ghost" data-act="sfilenew">+ New</button></div></div>
+</div></main>
+<div class="foot"><button class="btn sec danger" style="flex:1" data-act="sdel">Delete</button><button class="btn" style="flex:2" data-act="sskip">Skip for ${plural(S.skipDays, 'day')}</button></div></div>`;
+}
+function doneScreen(v) {
+  const t = v.tally, keys = Object.keys(t), n = keys.reduce((a, k) => a + t[k], 0);
+  return `<div class="screen"><main class="scroll"><div class="empty wrapc" style="min-height:100%;padding-top:64px">${drawerArt(120)}<div class="et serif" style="font-size:44px">All sorted</div><div class="ed">${n ? plural(n, 'post') + ' filed. Your laci is tidy again.' : 'Nothing filed this time. Skipped posts come back in ' + plural(S.skipDays, 'day') + '.'}</div>
+<div style="width:100%;max-width:420px;border-top:1px solid var(--line);margin-top:6px">${keys.map(k => { const f = folders.find(x => x.id === k); return f ? `<div style="display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line)"><span class="dot" style="width:9px;height:9px;background:${fcolor(f.color)}"></span><span style="flex:1;text-align:left">${esc(f.name)}</span><span style="color:var(--mut)">+${t[k]}</span></div>` : ''; }).join('')}</div></div></main>
+<div class="foot" style="border:0"><button class="btn" style="flex:1" data-act="doneBack">Back to feed</button></div></div>`;
+}
+async function storageInfo() {
+  const imgs = await dbAll('images'); const b = imgs.reduce((a, r) => a + (r.blob?.size || 0), 0) + JSON.stringify(posts).length + JSON.stringify(folders).length;
+  return {count: imgs.length, bytes: b};
+}
+function settingsScreen(v) {
+  const info = v.info || {count: 0, bytes: 0};
+  const row = (label, right, sub, act, extra = '') => `<${act ? 'button' : 'div'} class="srow" ${act ? `data-act="${act}" ${extra}` : ''}><div class="grow"><div>${label}</div>${sub ? `<div class="t2">${sub}</div>` : ''}</div>${right}${act && !right.includes('tog') ? `<span style="color:var(--faint)">${ic('right', 16, 2)}</span>` : ''}</${act ? 'button' : 'div'}>`;
+  const val = t => `<span class="val">${t}</span>`;
+  const grp = (t, rows, note = '') => `<div class="group"><div class="gt">${t}</div><div class="gb">${rows.join('')}</div>${note ? `<div class="gn">${note}</div>` : ''}</div>`;
+  const qs = S.quickSaveTo && folders.find(f => f.id === S.quickSaveTo);
+  const seg = (k, t) => `<button class="${S.theme === k ? 'on' : ''}" data-act="theme" data-v="${k}">${t}</button>`;
+  const deleted = posts.filter(p => p.deleted).length;
+  return `<div class="screen">${bar()}<main class="scroll" id="main"><div class="wrapc"><div style="padding:0 20px 18px"><h1 class="serif" style="margin:0;font-size:40px;line-height:1">Settings</h1></div>
+<div style="padding:0 16px 32px;display:flex;flex-direction:column;gap:22px">
+<button class="srow" style="background:var(--surf);border-radius:16px;padding:14px 16px" data-act="profile"><div class="you" style="width:48px;height:48px;border-radius:24px;font-size:20px">${esc(myInitial())}</div><div class="grow"><div style="font-size:1.05rem;font-weight:600">${esc(S.name || 'Add your name')}</div><div class="t2">Your notes show as “You” with this initial</div></div><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button>
+${grp('Appearance', [`<div style="padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px"><div>Theme</div><div class="seg">${seg('system', 'Follow phone')}${seg('dark', 'Dark')}${seg('light', 'Light')}</div>${S.theme === 'system' ? `<div class="t2" style="font-size:.82rem;color:var(--mut)">${mq.matches ? 'Light' : 'Dark'} right now, because your phone is in ${mq.matches ? 'light' : 'dark'} mode.</div>` : ''}</div>`, row('Text size', val(S.scale > 1 ? 'Large' : 'Default'), '', 'choose', 'data-v="scale"')])}
+${grp('Saving', [row('Quick save goes to', val(qs ? esc(qs.name) : 'Unsorted'), '', 'choose', 'data-v="quickSaveTo"'), row('Nudge after saving', tog('nudge', 'Nudge after saving'), 'Shows “Add note or folder” for a few seconds'), row('Find the author from the link', tog('detectAuthor', 'Find the author from the link'))])}
+${grp('Sorting', [row('Remind me about Unsorted', tog('remind', 'Remind me about Unsorted'), 'The quiet row at the top of your feed'), row('Show the reminder when', val(S.remindAt + ' or more'), '', 'choose', 'data-v="remindAt"'), row('Skipped posts come back after', val(plural(S.skipDays, 'day')), '', 'choose', 'data-v="skipDays"')])}
+${grp('Reading', [row('Fold long posts after', val(S.foldLines + ' lines'), '', 'choose', 'data-v="foldLines"'), row('Number thread parts', tog('numberParts', 'Number thread parts'), 'Shows 1/5, 2/5 and so on')])}
+${grp('Folders', [row('Manage folders', val(plural(folders.length, 'folder')), '', 'go', 'data-v="tabFolders"')])}
+${grp('Your data', [row('Stored on this phone', val(fmtSize(info.bytes)), `${plural(live().length, 'post')} · ${plural(info.count, 'screenshot')}`), row('Backup and restore', val(S.lastBackup ? ago(S.lastBackup) : 'Never'), 'Last backup', 'go', 'data-v="backup"'), row('Recently deleted', val(deleted), 'Deleted posts are kept for 30 days', 'go', 'data-v="deleted"')], 'Laci keeps everything on this phone only. Back up now and then so you don’t lose posts if you change or lose your phone.')}
+${grp('App', [installPrompt ? row('Install Laci', val('Add to home screen'), 'Opens full screen with its own icon', 'install') : row('Install Laci', '', isStandalone() ? 'Laci is installed on this phone' : 'In Chrome, tap ⋮ then “Add to home screen” or “Install app”'), row('Version', val(VERSION)), `<button class="srow" data-act="wipe" style="color:var(--danger)"><div class="grow"><div>Delete all posts</div><div class="t2">Removes every post, note and screenshot</div></div></button>`])}
+</div></div></main></div>`;
+}
+function backupScreen(v) {
+  const n = live().length, since = live().filter(p => p.created > (S.lastBackup || 0)).length;
+  const info = v.info || {count: 0, bytes: 0};
+  const remind = {0: 'Never', 14: 'Every 2 weeks', 30: 'Every month'}[S.backupEvery] || `Every ${S.backupEvery} days`;
+  return `<div class="screen">${bar()}<main class="scroll" id="main"><div class="wrapc"><div style="padding:0 20px 18px"><h1 class="serif" style="margin:0;font-size:40px;line-height:1">Backup</h1><div style="color:var(--mut);margin-top:8px;line-height:1.45">Everything in Laci lives on this phone. A backup file keeps a copy somewhere safe, like Google Drive.</div></div>
+<div style="padding:0 16px 32px;display:flex;flex-direction:column;gap:22px">
+<div class="box" style="border-radius:18px;padding:18px;align-items:center"><div style="width:52px;height:52px;flex:none;border-radius:26px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">${ic('shield', 26, 1.8)}</div><div style="flex:1"><div style="font-size:1.05rem;font-weight:600">${S.lastBackup ? 'Last backup ' + ago(S.lastBackup) : 'No backup yet'}</div><div style="font-size:.88rem;color:var(--mut)">${S.lastBackup ? (since ? plural(since, 'post') + ' added since then' : 'Nothing new since then') : plural(n, 'post') + ' not backed up'}</div></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="doBackup" ${n ? '' : 'disabled style="opacity:.4"'}>${ic('dl', 20, 2)}Back up now</button><div style="font-size:.82rem;color:var(--mut);text-align:center">${plural(n, 'post')} · ${plural(folders.length, 'folder')} · ${plural(info.count, 'screenshot')} · about ${fmtSize(S.backupShots ? info.bytes * 1.37 : JSON.stringify(posts).length)}</div></div>
+<div class="group"><div class="gt">Backup options</div><div class="gb"><div class="srow"><div class="grow"><div>Include screenshots</div><div class="t2">Turn off for a much smaller file</div></div>${tog('backupShots', 'Include screenshots')}</div><button class="srow" data-act="choose" data-v="backupEvery"><div class="grow">Remind me to back up</div><span class="val">${remind}</span><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button></div></div>
+<div class="group"><div class="gt">Restore</div><div class="gb"><button class="srow" data-act="go" data-v="restore"><div class="grow"><div>Restore from a backup file</div><div class="t2">Use this on a new phone, or to bring posts back</div></div><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button></div></div>
+</div></div></main></div>`;
+}
+function backupReadyScreen(v) {
+  return `<div class="screen">${bar()}<main class="scroll"><div class="empty wrapc" style="min-height:100%"><div style="width:84px;height:84px;border-radius:42px;background:var(--inv);color:var(--invink);display:flex;align-items:center;justify-content:center">${ic('check', 40, 2.6)}</div><div class="et serif" style="font-size:40px">Backup ready</div><div class="ed">Saved to your phone’s Downloads. Now send it somewhere safe, in case you lose this phone.</div>
+<div class="box" style="width:100%;max-width:420px;align-items:center;text-align:left;border-radius:16px;padding:14px;margin-top:8px"><div style="width:52px;height:64px;flex:none;border-radius:10px;border:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px"><span class="serif" style="font-size:17px">Laci</span></div><div style="flex:1;min-width:0"><div style="font-weight:600;overflow-wrap:anywhere">${esc(v.file.name)}</div><div style="font-size:.82rem;color:var(--mut)">${fmtSize(v.file.size)} · ${plural(v.posts, 'post')}</div></div></div></div></main>
+<div class="foot" style="flex-direction:column;border:0">${navigator.canShare && navigator.canShare({files: [v.file]}) ? `<button class="btn" data-act="shareBackup">${ic('share', 20, 2)}Send to Google Drive or email</button>` : ''}<button class="btn sec" data-act="dlBackup">${ic('dl', 20, 2)}Save to phone again</button><button style="color:var(--mut);min-height:44px" data-act="back">Done</button></div></div>`;
+}
+function restoreScreen(v) {
+  const r = v.parsed;
+  let body;
+  if (!r) {
+    body = `<div style="padding:0 16px 24px;display:flex;flex-direction:column;gap:16px"><button class="btn" data-act="pickBackup">${ic('restore', 20, 2)}Choose a backup file</button>
+<div style="color:var(--mut);font-size:.88rem;text-align:center">or</div>
+<label class="field"><span class="lbl">Paste backup text</span><textarea id="rText" placeholder="Paste a backup copied from the old version of Laci (Post Folders → Backup and restore → Copy backup)" style="min-height:140px"></textarea></label>
+<button class="btn sec" data-act="readPasted">Use pasted backup</button>${v.err ? `<div class="box err"><span style="color:var(--danger)">${ic('close', 20, 2)}</span><div style="font-size:.9rem">${esc(v.err)}</div></div>` : ''}</div>`;
+  } else {
+    const newCount = r.posts.filter(p => !posts.some(x => x.id === p.id || (p.url && x.url && normUrl(x.url) === normUrl(p.url)))).length;
+    body = `<div style="padding:0 16px 24px;display:flex;flex-direction:column;gap:16px">
+<div class="box" style="align-items:center;border-radius:16px;padding:14px"><div style="width:52px;height:64px;flex:none;border-radius:10px;border:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px"><span class="serif" style="font-size:17px">Laci</span></div><div style="flex:1;min-width:0"><div style="font-weight:600">Backup from ${r.date ? fmtDate(r.date) : 'an earlier version'}</div><div style="font-size:.82rem;color:var(--mut);line-height:1.45">${plural(r.posts.length, 'post')} · ${plural(r.folders.length, 'folder')} · ${plural(Object.keys(r.images).length, 'screenshot')}${r.old ? '<br>From the old version: screenshots can’t be moved, text and notes can.' : ''}</div></div><button style="font-weight:600;font-size:.9rem;padding:10px 4px" data-act="restoreReset">Change</button></div>
+<div class="lbl">How should Laci restore it?</div>
+<button class="radio${v.mode !== 'replace' ? ' on' : ''}" data-act="rmode" data-v="merge"><span class="rd"></span><span style="flex:1"><span style="display:block;font-weight:600">Add to what’s here</span><span style="display:block;font-size:.88rem;color:var(--mut);line-height:1.45;margin-top:2px">Brings back ${plural(newCount, 'missing post')} and skips ones you already have. Nothing is deleted.</span></span></button>
+<button class="radio${v.mode === 'replace' ? ' on' : ''}" data-act="rmode" data-v="replace"><span class="rd"></span><span style="flex:1"><span style="display:block;font-weight:600">Replace everything</span><span style="display:block;font-size:.88rem;color:var(--mut);line-height:1.45;margin-top:2px">Deletes the ${plural(live().length, 'post')} in Laci now and uses only the backup.</span></span></button></div>`;
+  }
+  return `<div class="screen">${bar()}<main class="scroll" id="main"><div class="wrapc"><div style="padding:0 20px 18px"><h1 class="serif" style="margin:0;font-size:40px;line-height:1">Restore</h1></div>${body}</div></main>${r ? `<div class="foot"><button class="btn" style="flex:1" data-act="doRestore">${v.mode === 'replace' ? 'Replace with ' + plural(r.posts.length, 'post') : 'Restore'}</button></div>` : ''}</div>`;
+}
+function deletedScreen() {
+  const l = posts.filter(p => p.deleted).sort((a, b) => b.deleted - a.deleted);
+  return `<div class="screen">${bar('Recently deleted', l.length ? '<button class="btn sm sec danger" style="margin-right:4px;border:0" data-act="emptyBin">Empty</button>' : undefined)}<main class="scroll" id="main"><div class="wrapc">${l.length ? `<div class="sub" style="padding-top:14px">Posts are removed for good 30 days after you delete them.</div>` + l.map(p => `<div class="row"><div class="av">${esc(initials(p))}</div><div class="grow"><div class="t1">${esc(handle(p.author) || p.platform)}</div><div class="t2" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.text || p.note || shortUrl(p.url || ''))}</div><div class="t2">${Math.max(0, 30 - Math.floor((Date.now() - p.deleted) / DAY))} days left</div></div><button class="btn sm sec" data-act="undelete" data-id="${esc(p.id)}">Restore</button></div>`).join('') : empty(`<span style="color:var(--line2)">${ic('trash', 64, 1.3)}</span>`, 'Nothing deleted', 'Posts you delete stay here for 30 days, in case you change your mind.')}</div></main></div>`;
+}
+
+/* ---------- sheets ---------- */
+function sheetWrap(inner, title) {
+  return `<div class="ov" data-act="back"></div><div class="sheet" role="dialog" aria-modal="true"${title ? ` aria-label="${esc(title)}"` : ''}><div class="grab"></div>${inner}</div>`;
+}
+function switcherSheet() {
+  const L = live();
+  const r = (lead, name, n, v, on) => `<button class="mrow" data-act="pickFilter" data-v="${esc(v)}"><span style="width:20px;display:flex;justify-content:center">${lead}</span><span class="n" style="font-weight:${on ? 600 : 500}">${name}</span><span class="c">${n}</span>${on ? ic('check', 18, 2.4) : '<span style="width:18px"></span>'}</button>`;
+  return sheetWrap(`<div class="sh"><h2>Show</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div>
+${r(ic('layers', 18, 1.8), 'All posts', L.length, 'all', filter === 'all')}${r(ic('star', 18, 1.8), 'Starred', L.filter(p => p.star).length, 'star', filter === 'star')}${r(ic('inbox', 18, 1.8), 'Unsorted', L.filter(isUnsorted).length, 'unsorted', false)}
+${sortedFolders().map(f => r(`<span class="dot" style="width:9px;height:9px;background:${fcolor(f.color)}"></span>`, esc(f.name), L.filter(p => p.folderId === f.id).length, f.id, filter === f.id)).join('')}
+<button class="mrow" style="color:var(--mut)" data-act="pickFilter" data-v="manage"><span style="width:20px;display:flex;justify-content:center">${ic('drawer', 18, 1.8)}</span><span class="n">Manage folders</span></button>`, 'Choose a folder');
+}
+function quickParts(v) {
+  const info = parseLink(v.value);
+  const dup = info && live().find(p => p.url && normUrl(p.url) === normUrl(info.url));
+  let msg = '';
+  if (v.err) msg = `<div class="box err">${'<span style="color:var(--danger)">' + ic('link', 20) + '</span>'}<div style="flex:1"><div style="font-weight:600;color:var(--danger)">That isn’t a link</div><div style="font-size:.88rem;color:var(--mut);line-height:1.45">In Threads or X, tap Share on the post, then Copy link, and paste it here. Want to keep just the text? Use Add details.</div></div></div>`;
+  else if (dup) { const f = folderOf(dup); msg = `<div class="box"><div class="av s" style="width:34px;height:34px">${esc(initials(dup))}</div><div style="flex:1"><div style="font-weight:600">Already in your laci</div><div style="font-size:.88rem;color:var(--mut);line-height:1.4">Saved ${fmtDate(dup.created)}${f ? ' in <span style="color:var(--ink)">' + esc(f.name) + '</span>' : ' in Unsorted'}${dup.note ? ', with your note' : ''}.</div></div></div>`; }
+  else if (info) msg = `<div class="box" style="align-items:center"><div class="av s">${esc(initials({author: S.detectAuthor ? info.author : '', platform: info.platform}))}</div><div style="flex:1;font-size:.9rem">${S.detectAuthor && info.author ? `<b>${esc(info.author)}</b><span style="color:var(--mut)"> · ${esc(info.platform)}</span>` : `<b>${esc(info.platform)}</b><span style="color:var(--mut)"> link</span>`}</div><span style="font-size:.82rem;color:var(--mut)">Found</span></div>`;
+  const btns = dup ? `<button class="btn sec" style="flex:1" data-act="qsave" data-force="1">Save again</button><button class="btn" style="flex:1" data-act="qopen" data-id="${esc(dup.id)}">Open it</button>`
+    : `<button class="btn sec" style="flex:1" data-act="qdetails">Add details</button><button class="btn${v.value.trim() ? '' : ' dis'}" style="flex:1" data-act="qsave">Save</button>`;
+  return {msg, btns};
+}
+function quickSheet(v) {
+  const {msg, btns} = quickParts(v);
+  const qs = S.quickSaveTo && folders.find(f => f.id === S.quickSaveTo);
+  return sheetWrap(`<div class="sh"><h2>Save a post</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb">
+<label class="field"><span class="lbl">Link</span><div style="display:flex;gap:8px"><input id="qUrl" value="${esc(v.value)}" inputmode="url" placeholder="Paste a link" autocomplete="off" style="flex:1"><button class="btn sec sm" style="min-height:46px" data-act="qpaste">${ic('clip', 17, 1.8)}Paste</button></div></label>
+<div id="qMsg">${msg}</div>
+<div id="qBtns" style="display:flex;gap:10px">${btns}</div>
+<div style="font-size:.82rem;color:var(--mut);text-align:center">Save goes to ${qs ? esc(qs.name) : 'Unsorted'}. You can sort it later.</div></div>`, 'Save a post');
+}
+function menuSheet(v) {
+  const p = posts.find(x => x.id === v.id); if (!p) return '';
+  const f = folderOf(p);
+  const r = (icon, label, act, color = '') => `<button class="mrow" data-act="${act}" data-id="${esc(p.id)}" style="${color ? 'color:' + color : ''}">${ic(icon, 21, 1.8)}<span class="n">${label}</span></button>`;
+  return sheetWrap(`<div style="padding:4px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)"><div class="av s">${esc(initials(p))}</div><div style="flex:1;min-width:0;font-size:.9rem;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="color:var(--ink)">${esc(handle(p.author) || p.platform)}</b> · in ${esc(f ? f.name : 'Unsorted')}</div></div>
+${r('edit', 'Edit text, note and screenshots', 'medit').replace('class="mrow"', 'class="mrow first"')}${r('drawer', 'Move to folder', 'mmove')}${p.text ? r('copy', 'Copy text', 'mcopy') : ''}${r('star', p.star ? 'Unstar' : 'Star', 'mstar')}${/^https:\/\//i.test(p.url || '') ? `<a class="mrow" href="${esc(p.url)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('open', 21, 1.8)}<span class="n">Open original post</span></a>` : ''}${r('trash', 'Delete', 'mdel', 'var(--danger)')}`, 'Post options');
+}
+function folderPickSheet(v) {
+  const r = (id, label, color) => `<button class="mrow" data-act="fpick" data-v="${esc(id || '')}"><span style="width:20px;display:flex;justify-content:center">${color ? `<span class="dot" style="width:9px;height:9px;background:${fcolor(color)}"></span>` : ic('inbox', 18, 1.8)}</span><span class="n">${esc(label)}</span>${(v.current || null) === id ? ic('check', 18, 2.4) : ''}</button>`;
+  return sheetWrap(`<div class="sh"><h2>${esc(v.title || 'Move to folder')}</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div>${v.noUnsorted ? '' : r(null, 'Unsorted')}${sortedFolders().map(f => r(f.id, f.name, f.color)).join('')}<button class="mrow" style="color:var(--mut)" data-act="fpicknew">${ic('plus', 20, 1.8)}<span class="n">New folder</span></button>`, v.title || 'Move to folder');
+}
+function newFolderSheet(v) {
+  const c = v.color || COLORS[folders.length % COLORS.length];
+  return sheetWrap(`<div class="sh"><h2>New folder</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb">
+<label class="field"><span class="lbl">Name</span><input id="nfName" placeholder="e.g. Recipes" autocomplete="off" maxlength="40" value="${esc(v.name || '')}"></label>
+<div class="field"><span class="lbl">Colour</span><div style="display:flex;gap:10px;flex-wrap:wrap">${COLORS.map(k => `<button data-act="nfcolor" data-v="${k}" aria-label="${k}" aria-pressed="${k === c}" style="width:40px;height:40px;border-radius:20px;background:${fcolor(k)};display:flex;align-items:center;justify-content:center;color:#000;${k === c ? 'box-shadow:0 0 0 3px var(--surf2),0 0 0 5px var(--ink)' : ''}">${k === c ? ic('check', 18, 2.6) : ''}</button>`).join('')}</div></div>
+<button class="btn" data-act="nfsave">Create folder</button></div>`, 'New folder');
+}
+function choiceSheet(v) {
+  return sheetWrap(`<div class="sh"><h2>${esc(v.title)}</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div>${v.options.map((o, i) => `<button class="mrow${i ? '' : ' first'}" data-act="cpick" data-i="${i}"><span class="n">${esc(o.label)}</span>${o.value === v.current ? ic('check', 18, 2.4) : ''}</button>`).join('')}`, v.title);
+}
+function confirmSheet(v) {
+  return sheetWrap(`<div class="sb" style="padding-top:8px"><h2 style="margin:0;font-size:1.2rem">${esc(v.title)}</h2><div style="color:var(--mut);line-height:1.5">${esc(v.text)}</div><div style="display:flex;gap:10px"><button class="btn sec" style="flex:1" data-act="back">Cancel</button><button class="btn" style="flex:1;${v.danger ? 'background:var(--danger);color:#000' : ''}" data-act="cok">${esc(v.ok)}</button></div></div>`, v.title);
+}
+function profileSheet() {
+  return sheetWrap(`<div class="sh"><h2>Your name</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb"><label class="field"><span class="lbl">Name</span><input id="pfName" value="${esc(S.name)}" placeholder="Your name" maxlength="40" autocomplete="off"></label><div style="font-size:.88rem;color:var(--mut)">Only the first letter shows, on your notes. It never leaves this phone.</div><button class="btn" data-act="pfsave">Save</button></div>`, 'Your name');
+}
+function lightbox(v) {
+  const p = posts.find(x => x.id === v.id); const ids = p ? p.shots || [] : [];
+  return `<div class="lb" role="dialog" aria-modal="true" aria-label="Screenshots"><div class="lbt"><span style="font-size:.9rem;padding-left:8px" id="lbCount">${v.i + 1} / ${ids.length}</span><button class="ib" data-act="back" aria-label="Close" style="color:#fff">${ic('close', 24, 2)}</button></div><div class="imgs" id="lbImgs">${ids.map((id, i) => `<div><img data-img="${esc(id)}" alt="Screenshot ${i + 1}"></div>`).join('')}</div></div>`;
+}
+
+/* ---------- render ---------- */
+let lastScroll = {};
+function render() {
+  const t = top();
+  const screenV = [...stack].reverse().find(v => v.screen);
+  const main = $('#main'); if (main) lastScroll[$('#root').dataset.key] = main.scrollTop;
+  let html, key;
+  if (screenV) {
+    key = screenV.screen + (screenV.id || '');
+    html = ({thread: threadScreen, details: detailsScreen, sorting: sortingScreen, done: doneScreen, settings: settingsScreen, backup: backupScreen, ready: backupReadyScreen, restore: restoreScreen, deleted: deletedScreen})[screenV.screen](screenV);
+  } else if (!live().length && !S.welcomed && tab === 'home') { key = 'welcome'; html = welcomeScreen(); }
+  else { key = 'tab-' + tab + (tab === 'home' ? filter : ''); html = ({home: homeScreen, search: searchScreen, folders: foldersScreen, unsorted: unsortedScreen})[tab](); }
+  const root = $('#root');
+  const sameKey = root.dataset.key === key;
+  root.innerHTML = html; root.dataset.key = key;
+  const sheetV = t && !t.screen ? t : null;
+  $('#layer').innerHTML = sheetV ? ({switcher: switcherSheet, quick: quickSheet, menu: menuSheet, fpick: folderPickSheet, newfolder: newFolderSheet, choice: choiceSheet, confirm: confirmSheet, profile: profileSheet, lightbox})[sheetV.sheet](sheetV) : '';
+  const m = $('#main');
+  if (m && lastScroll[key] && (sameKey || !screenV)) m.scrollTop = lastScroll[key];
+  afterRender(sheetV);
+}
+function loadImgs() { document.querySelectorAll('img[data-img]').forEach(async img => { if (!img.src) img.src = await imgUrl(img.dataset.img); }); }
+function afterRender(sheetV) {
+  loadImgs();
+  requestAnimationFrame(() => document.querySelectorAll('.txt.clamp').forEach(el => { if (el.scrollHeight > el.clientHeight + 2) { const m = el.nextElementSibling; if (m && m.classList.contains('more')) m.classList.add('on'); } }));
+  const m = $('#main'), h = $('#hdr');
+  if (m && h) m.addEventListener('scroll', () => h.classList.toggle('small', m.scrollTop > 40), {passive: true});
+  if (sheetV && sheetV.sheet === 'lightbox') { const box = $('#lbImgs'); requestAnimationFrame(() => { box.scrollLeft = box.clientWidth * sheetV.i; }); box.addEventListener('scroll', () => { const i = Math.round(box.scrollLeft / box.clientWidth); $('#lbCount').textContent = `${i + 1} / ${box.children.length}`; }, {passive: true}); }
+  if (sheetV && sheetV.sheet === 'quick') { const q = $('#qUrl'); if (sheetV.focus !== false) { q.focus(); sheetV.focus = false; } q.addEventListener('input', () => { sheetV.value = q.value; sheetV.err = false; const pp = quickParts(sheetV); $('#qMsg').innerHTML = pp.msg; $('#qBtns').innerHTML = pp.btns; }); q.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('qsave', q); }); }
+  if (sheetV && sheetV.sheet === 'newfolder') { const n = $('#nfName'); if (!sheetV.focused) { n.focus(); sheetV.focused = true; } n.addEventListener('input', () => { sheetV.name = n.value; }); n.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('nfsave', n); }); }
+  if (sheetV && sheetV.sheet === 'profile') $('#pfName').focus();
+  const q = $('#q'); if (q) { q.addEventListener('input', () => { searchQ = q.value; $('#results').innerHTML = searchResults(); loadImgs(); }); }
+  const d = top() && top().screen === 'details' ? top() : null;
+  if (d) document.querySelectorAll('[data-d]').forEach(el => el.addEventListener('input', () => { d.draft[el.dataset.d] = el.value; d.dirty = true; if (el.dataset.d === 'url') { const info = parseLink(el.value); if (info) { const pl = document.querySelector('[data-d=platform]'); pl.value = info.platform; d.draft.platform = info.platform; const au = document.querySelector('[data-d=author]'); if (!au.value && S.detectAuthor && info.author) { au.value = '@' + info.author; d.draft.author = '@' + info.author; } } } }));
+  document.querySelectorAll('[data-fname]').forEach(el => el.addEventListener('change', async () => { const f = folders.find(x => x.id === el.dataset.fname); const n = el.value.trim(); if (f && n && n !== f.name) { f.name = n; await saveFolder(f); } }));
+}
+
+/* ---------- actions ---------- */
+async function readClipboard() {
+  try { const t = await navigator.clipboard.readText(); if (!t) toast('Your clipboard is empty.'); return t || ''; }
+  catch (e) { toast('Laci couldn’t read the clipboard. Long-press the box and tap Paste.'); return null; }
+}
+let pickCb = null;
+function pickImages(cb) { pickCb = cb; const f = $('#filePick'); f.value = ''; f.click(); }
+$('#filePick').addEventListener('change', async e => { const files = [...e.target.files]; if (files.length && pickCb) await pickCb(files); pickCb = null; });
+let backupCb = null;
+$('#backupPick').addEventListener('change', async e => { const f = e.target.files[0]; if (f && backupCb) backupCb(await f.text()); backupCb = null; });
+
+function newDraft(p, extra = {}) {
+  return {url: p?.url || '', platform: p?.platform || 'Threads', author: p?.author ? '@' + handle(p.author) : '', text: p?.text || '', note: p?.note || '', folderId: p ? (p.folderId || null) : (S.quickSaveTo || null), tags: (p?.tags || []).join(', '), star: !!p?.star, shots: [...(p?.shots || [])], newShots: [], removed: [], ...extra};
+}
+function detailsView(p, extra = {}) { return {screen: 'details', id: p ? p.id : 'new', isNew: !p || extra.isNew, draft: newDraft(p, extra.draft), postId: p ? p.id : null, onClose: v => { if (!v.saved) removeImages(v.draft.newShots); }}; }
+function openDetails(p, extra = {}) { push(detailsView(p, extra)); }
+async function createPost(fields) {
+  const p = {id: uid(), url: '', platform: 'Web', author: '', text: '', note: '', folderId: null, tags: [], star: false, shots: [], created: Date.now(), updated: Date.now(), deleted: 0, snoozeUntil: 0, ...fields};
+  await savePost(p); return p;
+}
+async function quickSave(force) {
+  const v = top(); const info = parseLink(v.value);
+  if (!info) { v.err = true; render(); return; }
+  const p = await createPost({url: info.url, platform: info.platform, author: S.detectAuthor ? info.author : '', folderId: S.quickSaveTo || null});
+  if (!S.welcomed) { S.welcomed = true; await saveSettings(); }
+  back();
+  setTimeout(() => { if (S.nudge) toast(`Saved to ${folderOf(p)?.name || 'Unsorted'}`, 'Add note or folder', () => openDetails(p), 6000); else toast(`Saved to ${folderOf(p)?.name || 'Unsorted'}`); }, 60);
+}
+async function softDelete(p) {
+  p.deleted = Date.now(); await savePost(p); render();
+  toast('Moved to Recently deleted', 'Undo', async () => { p.deleted = 0; await savePost(p); render(); });
+}
+async function setFolder(p, folderId, fromUnsorted) {
+  const was = folderOf(p); p.folderId = folderId || null; p.snoozeUntil = 0; await savePost(p);
+  if (!was && folderId) await logSorted();
+}
+function startSorting() {
+  const q = unsortedActive().sort((a, b) => a.created - b.created).map(p => p.id);
+  if (!q.length) { toast('Nothing waiting to be sorted.'); return; }
+  push({screen: 'sorting', queue: q, i: 0, tally: {}});
+}
+async function sortStep(v, action, folderId) {
+  const p = posts.find(x => x.id === v.queue[v.i]);
+  if (p && action !== 'delete') { p.text = ($('#sText')?.value || '').trim(); p.note = ($('#sNote')?.value || '').trim(); }
+  if (p) {
+    if (action === 'file') { await setFolder(p, folderId); v.tally[folderId] = (v.tally[folderId] || 0) + 1; }
+    else if (action === 'skip') { p.snoozeUntil = Date.now() + S.skipDays * DAY; await savePost(p); }
+    else if (action === 'delete') { p.deleted = Date.now(); await savePost(p); }
+  }
+  if (v.i < v.queue.length - 1) { v.i++; render(); $('#main').scrollTop = 0; }
+  else { const k = stack.indexOf(v); if (k >= 0) stack[k] = {screen: 'done', tally: v.tally}; render(); }
+}
+async function makeBackup() {
+  const L = live(), out = {app: 'laci', version: 1, exported: Date.now(), folders, posts: L, settings: {name: S.name}, images: {}};
+  if (S.backupShots) {
+    for (const p of L) for (const id of p.shots || []) { const r = await dbGet('images', id); if (r) out.images[id] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(r.blob); }); }
+  } else out.posts = L.map(p => ({...p, shots: []}));
+  const d = new Date(), name = `laci-backup-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+  return {file: new File([JSON.stringify(out)], name, {type: 'application/json'}), posts: L.length};
+}
+function download(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+function parseBackup(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { throw new Error('That file isn’t a Laci backup. Pick the .json file Laci saved, or paste the whole backup text.'); }
+  if (!d || !Array.isArray(d.posts)) throw new Error('That doesn’t look like a Laci backup.');
+  const str = (x, n = 20000) => typeof x === 'string' ? x.slice(0, n) : '';
+  const colorMap = {'#2f4bff': 'blue', '#13a36e': 'green', '#ff6b2c': 'orange', '#7b4ce0': 'purple', '#e8457a': 'pink', '#0f8fa3': 'teal', '#c98f00': 'yellow', '#5b6573': 'grey'};
+  const old = d.app !== 'laci';
+  const fds = (Array.isArray(d.folders) ? d.folders : []).filter(f => f && typeof f.id === 'string').map((f, i) => ({id: str(f.id, 80), name: str(f.name, 40) || 'Folder', color: COLORS.includes(f.color) ? f.color : (colorMap[f.color] || COLORS[i % COLORS.length]), order: Number(f.order) || i, created: Number(f.created) || Date.now()}));
+  const images = {}; if (!old && d.images && typeof d.images === 'object') for (const [k, v] of Object.entries(d.images)) if (typeof v === 'string' && v.startsWith('data:image/')) images[k] = v;
+  const ps = d.posts.filter(p => p && typeof p.id === 'string' && !p.sample).map(p => ({id: str(p.id, 80), url: /^https?:\/\//i.test(p.url || '') ? str(p.url, 2000) : '', platform: PLATS.includes(p.platform) ? p.platform : 'Web', author: handle(str(p.author, 80)), text: str(p.text), note: str(p.note, 4000), folderId: typeof p.folderId === 'string' ? p.folderId : null, tags: Array.isArray(p.tags) ? p.tags.map(t => str(t, 40)).filter(Boolean) : [], star: !!p.star, shots: old ? [] : (Array.isArray(p.shots) ? p.shots.filter(id => images[id]) : []), created: Number(p.created) || Date.now(), updated: Date.now(), deleted: 0, snoozeUntil: 0}));
+  return {old, date: Number(d.exported) || 0, folders: fds, posts: ps, images};
+}
+async function doRestore(v) {
+  const r = v.parsed, replace = v.mode === 'replace';
+  if (replace) { await removeImages((await dbAll('images')).map(x => x.id)); await dbClear('posts'); await dbClear('folders'); posts = []; folders = []; }
+  const idMap = {};
+  for (const f of r.folders) { const same = folders.find(x => x.id === f.id || x.name.toLowerCase() === f.name.toLowerCase()); if (same) idMap[f.id] = same.id; else { f.order = folders.length; await saveFolder(f); idMap[f.id] = f.id; } }
+  let added = 0;
+  for (const p of r.posts) {
+    if (!replace && posts.some(x => x.id === p.id || (p.url && x.url && normUrl(x.url) === normUrl(p.url)))) continue;
+    const shots = [];
+    for (const id of p.shots) { try { const blob = await (await fetch(r.images[id])).blob(); const nid = uid(); await dbPut('images', {id: nid, blob}); shots.push(nid); } catch (e) {} }
+    p.shots = shots; p.folderId = p.folderId ? (idMap[p.folderId] || null) : null;
+    await savePost(p); added++;
+  }
+  S.welcomed = true; await saveSettings();
+  return added;
+}
+const CHOICES = {
+  scale: {title: 'Text size', options: [{label: 'Default', value: 1}, {label: 'Large', value: 1.12}]},
+  remindAt: {title: 'Show the reminder when', options: [1, 3, 5, 10].map(n => ({label: `${n} or more unsorted posts`, value: n}))},
+  skipDays: {title: 'Skipped posts come back after', options: [1, 3, 7].map(n => ({label: plural(n, 'day'), value: n}))},
+  foldLines: {title: 'Fold long posts after', options: [3, 4, 6, 8].map(n => ({label: n + ' lines', value: n}))},
+  backupEvery: {title: 'Remind me to back up', options: [{label: 'Every 2 weeks', value: 14}, {label: 'Every month', value: 30}, {label: 'Never', value: 0}]},
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act],[data-tab],[data-open],[data-lb]');
+  if (!el) return;
+  if (el.dataset.tab) { if (!stack.length) setTab(el.dataset.tab); return; }
+  if (el.dataset.act) { doAct(el.dataset.act, el, e); return; }
+  if (el.dataset.lb) { push({sheet: 'lightbox', id: el.dataset.lb, i: +el.dataset.i}); return; }
+  if (el.dataset.open) { push({screen: 'thread', id: el.dataset.open}); }
+});
+
+async function doAct(act, el, e) {
+  const id = el?.dataset?.id, v = el?.dataset?.v, T = top();
+  const P_ = id ? posts.find(x => x.id === id) : null;
+  switch (act) {
+    case 'back': back(); break;
+    case 'quick': push({sheet: 'quick', value: ''}); break;
+    case 'startSave': S.welcomed = true; await saveSettings(); push({sheet: 'quick', value: ''}); break;
+    case 'switcher': push({sheet: 'switcher'}); break;
+    case 'pickFilter':
+      if (v === 'unsorted') { closeTop(); setTab('unsorted'); }
+      else if (v === 'manage') { closeTop(); setTab('folders'); }
+      else { filter = v; back(); }
+      break;
+    case 'openFolder': filter = v; setTab('home'); break;
+    case 'go':
+      if (v === 'tabUnsorted') { clearStack(); setTab('unsorted'); }
+      else if (v === 'tabFolders') { clearStack(); setTab('folders'); }
+      else if (v === 'settings') push({screen: 'settings'}), storageInfo().then(i => { const s = stack.find(x => x.screen === 'settings'); if (s) { s.info = i; render(); } });
+      else if (v === 'backup') push({screen: 'backup'}), storageInfo().then(i => { const s = stack.find(x => x.screen === 'backup'); if (s) { s.info = i; render(); } });
+      else if (v === 'restore') push({screen: 'restore'});
+      else if (v === 'deleted') push({screen: 'deleted'});
+      break;
+    case 'snoozeBackup': S.backupSnooze = Date.now() + 7 * DAY; await saveSettings(); render(); toast('I’ll remind you again in a week.'); break;
+    case 'sortAll': startSorting(); break;
+    case 'star': if (P_) { P_.star = !P_.star; await savePost(P_); render(); } break;
+    case 'menu': push({sheet: 'menu', id}); break;
+    case 'edit': if (P_) openDetails(P_); break;
+    /* quick save */
+    case 'qpaste': { const t = await readClipboard(); if (t != null) { T.value = t.trim(); T.err = false; render(); } break; }
+    case 'qsave': quickSave(el.dataset.force); break;
+    case 'qopen': replaceTop({screen: 'thread', id}); break;
+    case 'qdetails': { const info = parseLink(T.value); const extra = info ? {url: info.url, platform: info.platform, author: S.detectAuthor && info.author ? '@' + info.author : ''} : {text: T.value.trim()}; replaceTop(detailsView(null, {isNew: true, draft: extra})); break; }
+    /* menu */
+    case 'medit': replaceTop(detailsView(P_)); break;
+    case 'mmove': replaceTop({sheet: 'fpick', id, current: P_.folderId || null, title: 'Move to folder'}); break;
+    case 'mcopy': try { await navigator.clipboard.writeText(P_.text); toast('Text copied'); } catch (err) { toast('Couldn’t copy here.'); } back(); break;
+    case 'mstar': P_.star = !P_.star; await savePost(P_); back(); toast(P_.star ? 'Starred' : 'Unstarred'); break;
+    case 'mdel': back(); setTimeout(() => softDelete(P_), 30); break;
+    case 'fpick': {
+      const fid = v || null;
+      if (T.forDraft) { const d = stack.find(x => x.screen === 'details'); d.draft.folderId = fid; d.dirty = true; back(); break; }
+      if (T.forUnsorted) { const p = posts.find(x => x.id === T.id); await setFolder(p, fid); back(); toast(`Filed in ${folders.find(f => f.id === fid)?.name || 'Unsorted'}`); break; }
+      const p = posts.find(x => x.id === T.id); const before = p.folderId; await setFolder(p, fid); back();
+      toast(`Moved to ${folders.find(f => f.id === fid)?.name || 'Unsorted'}`, 'Undo', async () => { p.folderId = before; await savePost(p); render(); });
+      break;
+    }
+    case 'fpicknew': replaceTop({sheet: 'newfolder', after: {...T}}); break;
+    case 'newFolder': push({sheet: 'newfolder'}); break;
+    case 'nfcolor': T.color = v; T.name = $('#nfName').value; render(); break;
+    case 'nfsave': {
+      const name = ($('#nfName').value || '').trim(); if (!name) { $('#nfName').focus(); return; }
+      if (folders.some(f => f.name.toLowerCase() === name.toLowerCase())) { toast('You already have a folder with that name.'); return; }
+      const f = {id: uid(), name, color: T.color || COLORS[folders.length % COLORS.length], order: folders.length, created: Date.now()};
+      await saveFolder(f);
+      const after = T.after; back();
+      if (after && after.sheet === 'fpick') { const p = posts.find(x => x.id === after.id); if (p) { await setFolder(p, f.id); toast(`Moved to ${f.name}`); } }
+      else if (T.forDraft) { const d = stack.find(x => x.screen === 'details'); if (d) { d.draft.folderId = f.id; d.dirty = true; } }
+      else if (T.forSort) { const s = stack.find(x => x.screen === 'sorting'); if (s) setTimeout(() => sortStep(s, 'file', f.id), 40); }
+      else if (T.forUnsorted) { const p = posts.find(x => x.id === T.forUnsorted); if (p) { await setFolder(p, f.id); toast(`Filed in ${f.name}`); } }
+      else toast(`Folder “${name}” created`);
+      setTimeout(render, 50);
+      break;
+    }
+    /* folders screen */
+    case 'fedit': folderEdit = !folderEdit; render(); break;
+    case 'fcolor': { const f = folders.find(x => x.id === v); f.color = COLORS[(COLORS.indexOf(f.color) + 1) % COLORS.length]; await saveFolder(f); render(); break; }
+    case 'fup': { const fs = sortedFolders(); const i = fs.findIndex(x => x.id === v); if (i > 0) { fs.splice(i - 1, 0, fs.splice(i, 1)[0]); for (let k = 0; k < fs.length; k++) { fs[k].order = k; await saveFolder(fs[k]); } render(); } break; }
+    case 'fdel': { const f = folders.find(x => x.id === v); const n = live().filter(p => p.folderId === v).length; push({sheet: 'confirm', title: `Delete “${f.name}”?`, text: n ? `Its ${plural(n, 'post')} will move to Unsorted. Nothing else is deleted.` : 'This folder is empty.', ok: 'Delete folder', danger: true, run: async () => { for (const p of posts.filter(p => p.folderId === v)) { p.folderId = null; await savePost(p); } folders = folders.filter(x => x.id !== v); await dbDel('folders', v); if (filter === v) filter = 'all'; if (S.quickSaveTo === v) { S.quickSaveTo = null; await saveSettings(); } }}); break; }
+    case 'cok': { const run = T.run; back(); await run(); setTimeout(render, 40); break; }
+    /* unsorted tab */
+    case 'upaste': { const t = await readClipboard(); if (t) { P_.text = t.trim(); await savePost(P_); render(); toast('Text added'); } break; }
+    case 'ushot': pickImages(async files => { const ids = await addImages(files.slice(0, 10 - (P_.shots || []).length)); P_.shots = [...(P_.shots || []), ...ids]; await savePost(P_); render(); }); break;
+    case 'ufile': { const before = P_.folderId; await setFolder(P_, v); render(); toast(`Filed in ${folders.find(f => f.id === v)?.name}`, 'Undo', async () => { P_.folderId = before; await savePost(P_); S.sortedLog.pop(); await saveSettings(); render(); }); break; }
+    case 'ufilenew': push({sheet: 'newfolder', forUnsorted: id}); break;
+    /* details */
+    case 'dsave': {
+      const d = T.draft; const url = d.url.trim(); const info = parseLink(url);
+      if (!url && !d.text.trim() && !d.newShots.length && !d.shots.length) { toast('Add a link, some text or a screenshot first.'); return; }
+      const fields = {url: info ? info.url : (url && /^https?:/i.test(url) ? url : ''), platform: d.platform, author: handle(d.author.trim()), text: d.text.trim(), note: d.note.trim(), folderId: d.folderId || null, tags: [...new Set(d.tags.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean))], star: d.star, shots: [...d.shots, ...d.newShots]};
+      if (T.postId) { const p = posts.find(x => x.id === T.postId); const wasUnsorted = !folderOf(p); Object.assign(p, fields); if (fields.folderId) p.snoozeUntil = 0; await savePost(p); if (wasUnsorted && fields.folderId) await logSorted(); }
+      else { await createPost(fields); if (!S.welcomed) { S.welcomed = true; await saveSettings(); } }
+      await removeImages(d.removed); T.saved = true; back(); setTimeout(() => toast('Saved'), 40);
+      break;
+    }
+    case 'dpaste': { const t = await readClipboard(); if (t) { const ta = document.querySelector('[data-d=text]'); T.draft.text = (T.draft.text ? T.draft.text.trimEnd() + '\n\n' : '') + t.trim(); T.dirty = true; render(); } break; }
+    case 'dshot': pickImages(async files => { const room = 10 - T.draft.shots.length - T.draft.newShots.length; if (files.length > room) toast(`Only ${room} more screenshot${room === 1 ? '' : 's'} fit.`); const ids = await addImages(files.slice(0, room)); T.draft.newShots.push(...ids); T.dirty = true; render(); }); break;
+    case 'drmshot': { const d = T.draft; if (d.newShots.includes(v)) { d.newShots = d.newShots.filter(x => x !== v); removeImages([v]); } else { d.shots = d.shots.filter(x => x !== v); d.removed.push(v); } T.dirty = true; render(); break; }
+    case 'dfolder': T.draft.folderId = v || null; T.dirty = true; render(); break;
+    case 'dnewfolder': push({sheet: 'newfolder', forDraft: true}); break;
+    case 'dstar': T.draft.star = !T.draft.star; T.dirty = true; render(); break;
+    /* sorting */
+    case 'spaste': { const t = await readClipboard(); if (t) { const ta = $('#sText'); ta.value = (ta.value ? ta.value.trimEnd() + '\n\n' : '') + t.trim(); } break; }
+    case 'sshot': { const p = posts.find(x => x.id === T.queue[T.i]); const text = $('#sText').value, note = $('#sNote').value; pickImages(async files => { const ids = await addImages(files.slice(0, 10 - (p.shots || []).length)); p.shots = [...(p.shots || []), ...ids]; p.text = text; p.note = note; await savePost(p); render(); toast(plural(ids.length, 'screenshot') + ' added'); }); break; }
+    case 'sfile': sortStep(T, 'file', v); break;
+    case 'sfilenew': { const p = posts.find(x => x.id === T.queue[T.i]); p.text = $('#sText').value.trim(); p.note = $('#sNote').value.trim(); await savePost(p); push({sheet: 'newfolder', forSort: true}); break; }
+    case 'sskip': sortStep(T, 'skip'); break;
+    case 'sdel': sortStep(T, 'delete'); break;
+    case 'doneBack': back(); break;
+    /* search */
+    case 'sf': searchF = v; render(); break;
+    case 'tag': searchQ = '#' + v; render(); break;
+    /* settings */
+    case 'tog': S[el.dataset.key] = !S[el.dataset.key]; await saveSettings(); render(); break;
+    case 'theme': S.theme = v; await saveSettings(); applyTheme(); render(); break;
+    case 'choose': {
+      if (v === 'quickSaveTo') { push({sheet: 'choice', key: v, title: 'Quick save goes to', current: S.quickSaveTo || null, options: [{label: 'Unsorted', value: null}, ...sortedFolders().map(f => ({label: f.name, value: f.id}))]}); break; }
+      push({sheet: 'choice', key: v, current: S[v], ...CHOICES[v]}); break;
+    }
+    case 'cpick': { const o = T.options[+el.dataset.i]; S[T.key] = o.value; await saveSettings(); applyTheme(); back(); break; }
+    case 'profile': push({sheet: 'profile'}); break;
+    case 'pfsave': S.name = $('#pfName').value.trim(); await saveSettings(); back(); break;
+    case 'install': if (installPrompt) { installPrompt.prompt(); installPrompt = null; render(); } break;
+    case 'wipe': push({sheet: 'confirm', title: 'Delete all posts?', text: `This removes all ${plural(live().length, 'post')}, notes and screenshots from this phone. Folders stay. Make a backup first if you might want them back.`, ok: 'Delete everything', danger: true, run: async () => { await removeImages((await dbAll('images')).map(x => x.id)); await dbClear('posts'); posts = []; toast('All posts deleted'); }}); break;
+    case 'undelete': if (P_) { P_.deleted = 0; await savePost(P_); render(); toast('Post restored'); } break;
+    case 'emptyBin': push({sheet: 'confirm', title: 'Empty Recently deleted?', text: 'These posts and their screenshots will be gone for good.', ok: 'Empty', danger: true, run: async () => { for (const p of posts.filter(p => p.deleted)) { await removeImages(p.shots); await dbDel('posts', p.id); } posts = posts.filter(p => !p.deleted); }}); break;
+    /* backup */
+    case 'doBackup': {
+      el.disabled = true; el.innerHTML = 'Preparing backup…';
+      try { const r = await makeBackup(); download(r.file); S.lastBackup = Date.now(); S.backupSnooze = 0; await saveSettings(); push({screen: 'ready', file: r.file, posts: r.posts}); }
+      catch (err) { toast('The backup couldn’t be made. Try again without screenshots.'); render(); }
+      break;
+    }
+    case 'shareBackup': try { await navigator.share({files: [T.file], title: 'Laci backup'}); } catch (err) { if (err.name !== 'AbortError') toast('Sharing didn’t work here. Use Save to phone instead.'); } break;
+    case 'dlBackup': download(T.file); toast('Saved to Downloads'); break;
+    case 'pickBackup': backupCb = text => { try { T.parsed = parseBackup(text); T.err = ''; T.mode = 'merge'; } catch (err) { T.err = err.message; } render(); }; $('#backupPick').value = ''; $('#backupPick').click(); break;
+    case 'readPasted': { const t = $('#rText').value.trim(); if (!t) { T.err = 'Paste the backup text first.'; render(); break; } try { T.parsed = parseBackup(t); T.err = ''; T.mode = 'merge'; } catch (err) { T.err = err.message; } render(); break; }
+    case 'restoreReset': T.parsed = null; render(); break;
+    case 'rmode': T.mode = v; render(); break;
+    case 'doRestore': {
+      const go = async () => { const n = await doRestore(T); clearStack(); tab = 'home'; filter = 'all'; render(); setTimeout(() => toast(`${plural(n, 'post')} restored`), 80); };
+      if (T.mode === 'replace') push({sheet: 'confirm', title: 'Replace everything?', text: `The ${plural(live().length, 'post')} in Laci now will be deleted and replaced by the backup.`, ok: 'Replace', danger: true, run: go });
+      else { el.disabled = true; el.textContent = 'Restoring…'; await go(); }
+      break;
+    }
+  }
+}
+
+/* ---------- start ---------- */
+let installPrompt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+window.addEventListener('appinstalled', () => { installPrompt = null; toast('Laci is on your home screen'); });
+
+async function purgeOld() {
+  const cut = Date.now() - 30 * DAY;
+  for (const p of posts.filter(p => p.deleted && p.deleted < cut)) { await removeImages(p.shots); await dbDel('posts', p.id); }
+  posts = posts.filter(p => !(p.deleted && p.deleted < cut));
+}
+function handleShare() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('url') && !q.has('text') && !q.has('title')) return;
+  const raw = [q.get('url'), q.get('text'), q.get('title')].filter(Boolean).join(' ');
+  history.replaceState(null, '', location.pathname);
+  const info = parseLink(raw);
+  S.welcomed = true; saveSettings();
+  push({sheet: 'quick', value: info ? info.url : raw.trim(), focus: false});
+}
+(async function start() {
+  try {
+    await dbOpen();
+    [posts, folders] = await Promise.all([dbAll('posts'), dbAll('folders')]);
+    const s = await dbGet('kv', 'settings'); S = {...DEFAULTS, ...(s ? s.value : {})};
+    if (!folders.length && !s) { const seed = [['AI & Claude', 'blue'], ['Work tips', 'green'], ['Money', 'orange'], ['Read later', 'purple']]; for (let i = 0; i < seed.length; i++) await saveFolder({id: uid(), name: seed[i][0], color: seed[i][1], order: i, created: Date.now()}); await saveSettings(); }
+    await purgeOld();
+    applyTheme(); render(); handleShare();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  } catch (err) {
+    $('#root').innerHTML = `<div class="empty" style="flex:1"><div class="et serif">Laci can’t open</div><div class="ed">This browser blocked storage. Open Laci in Chrome, not in a private window.</div></div>`;
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+}
+</script>
+</body>
+</html>
