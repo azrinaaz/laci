@@ -1,6 +1,6 @@
 // Laci offline helper: keeps the app working without internet.
 // When you upload a new version of index.html, change the number below (v1 → v2) so phones pick it up.
-const CACHE = 'laci-v2';
+const CACHE = 'laci-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

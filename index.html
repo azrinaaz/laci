@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--scale:1;--fold:4;color-scheme:dark;
+:root{--scale:1;--fold:4;--tick:#000;color-scheme:dark;
 --bg:#000;--ink:#f3f3f3;--mut:#8a8a8a;--faint:#7d7d7d;--line:#262626;--line2:#2e2e2e;--surf:#111;--surf2:#1a1a1a;--av:#2b2b2b;--avink:#cfcfcf;--inv:#f3f3f3;--invink:#000;--dim:rgba(0,0,0,.62);--danger:#ff8a8a;--mark:#3d3d3d;
---c-blue:#8ea2ff;--c-green:#6fd3a0;--c-orange:#ffa36e;--c-purple:#c9a2ff;--c-pink:#ff8fc0;--c-teal:#5fd0d6;--c-yellow:#f2cc5a;--c-grey:#a0a0a0}
-:root[data-mode=light]{color-scheme:light;
+--c-blue:#8ea2ff;--c-green:#6fd3a0;--c-orange:#ffa36e;--c-purple:#c9a2ff;--c-pink:#ff8fc0;--c-teal:#5fd0d6;--c-yellow:#f2cc5a;--c-grey:#a0a0a0;--c-sky:#7cc4ff;--c-mint:#7fe3c4;--c-lime:#b6e36a;--c-amber:#f0a94b;--c-red:#ff7b7b;--c-magenta:#e58cf0;--c-indigo:#9a8cff;--c-brown:#c8a184;--c-rose:#ff5c8a;--c-olive:#c9c36a;--c-cyan:#4fe0f0;--c-slate:#94a7bd}
+:root[data-mode=light]{--tick:#fff;color-scheme:light;
 --bg:#fff;--ink:#101010;--mut:#6b6b6b;--faint:#8a8a8a;--line:#e6e6e6;--line2:#dcdcdc;--surf:#f4f4f4;--surf2:#fff;--av:#ebebeb;--avink:#444;--inv:#101010;--invink:#fff;--dim:rgba(0,0,0,.35);--danger:#c3263a;--mark:#e2e2e2;
---c-blue:#3f5bff;--c-green:#1a9d63;--c-orange:#e0661f;--c-purple:#8a4fe0;--c-pink:#d63d86;--c-teal:#0f8fa3;--c-yellow:#b88a00;--c-grey:#6b6b6b}
+--c-blue:#3f5bff;--c-green:#1a9d63;--c-orange:#e0661f;--c-purple:#8a4fe0;--c-pink:#d63d86;--c-teal:#0f8fa3;--c-yellow:#b88a00;--c-grey:#6b6b6b;--c-sky:#1f8fe0;--c-mint:#12a383;--c-lime:#5f9a12;--c-amber:#c46a00;--c-red:#d93030;--c-magenta:#b33cc4;--c-indigo:#5b4ee0;--c-brown:#8a5a3a;--c-rose:#c2185b;--c-olive:#7a7414;--c-cyan:#0897ad;--c-slate:#4a5c70}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(16px * var(--scale));height:100%}
 body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
@@ -70,6 +70,11 @@ article.post{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
 .hint{font-size:.82rem;color:var(--mut);margin-top:6px}
 .shots{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
+.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px}
+@media (min-width:520px){.cgrid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.mw{position:relative;flex:none;display:block;scroll-snap-align:start}
+.vid::after{content:"";position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:21px;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5l9 5.5-9 5.5z' fill='white'/%3E%3C/svg%3E") center/22px no-repeat;pointer-events:none}
+.vid::before{content:attr(data-dur);position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;font-weight:600;padding:1px 6px;border-radius:6px;pointer-events:none;z-index:1}
 .shots img{width:132px;height:168px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);flex:none;scroll-snap-align:start;background:var(--surf)}
 .note{display:flex;gap:12px;margin-top:2px}
 .note .nc{flex:1}
@@ -145,7 +150,7 @@ article.post{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
 .prog i.done{background:var(--mut)}
 .prog i.on{background:var(--ink)}
 .foot{flex:none;display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-a.ulink{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:2px;overflow-wrap:anywhere}
+a.ulink{color:var(--c-blue);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c-blue) 45%,transparent);text-underline-offset:2px;overflow-wrap:anywhere}
 .orig{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .orig iframe{border:0;border-radius:12px;width:100%}
 mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
@@ -194,17 +199,19 @@ mark{background:var(--mark);color:var(--ink);border-radius:3px;padding:0 2px}
 <div id="root"><div class="empty" style="flex:1"><div class="serif" style="font-size:44px">Laci</div><div class="ed">Opening your laci…</div></div></div>
 <div id="layer"></div>
 <div id="toast" role="status"><div class="tb"><span></span><button type="button"></button></div></div>
-<input type="file" id="filePick" accept="image/*" multiple class="vis" aria-hidden="true" tabindex="-1">
+<input type="file" id="filePick" accept="image/*,video/*" multiple class="vis" aria-hidden="true" tabindex="-1">
 <input type="file" id="backupPick" accept=".json,application/json" class="vis" aria-hidden="true" tabindex="-1">
 <script>
 {
 'use strict';
-const VERSION = '1.1';
+const VERSION = '1.2';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const DAY = 864e5;
-const COLORS = ['blue','green','orange','purple','pink','teal','yellow','grey'];
+const COLORS = ['blue','green','orange','purple','pink','teal','yellow','grey','sky','mint','lime','amber','red','magenta','indigo','brown','rose','olive','cyan','slate'];
+const PICK = ['red','rose','orange','amber','yellow','olive','lime','green','mint','teal','cyan','sky','blue','indigo','purple','magenta','pink','brown','slate','grey'];
+const colorGrid = (cur, act) => `<div class="cgrid">${PICK.map(k => `<button data-act="${act}" data-v="${k}" aria-label="${k}" aria-pressed="${k === cur}" style="aspect-ratio:1;width:100%;max-width:42px;justify-self:center;border-radius:50%;background:${fcolor(k)};display:flex;align-items:center;justify-content:center;color:var(--tick);${k === cur ? 'box-shadow:0 0 0 3px var(--surf2),0 0 0 5px var(--ink)' : ''}">${k === cur ? ic('check', 18, 2.6) : ''}</button>`).join('')}</div>`;
 const PLATS = ['Threads','X','Instagram','Facebook','TikTok','LinkedIn','YouTube','Reddit','Web'];
 const RX = [[/threads\.(net|com)$/,'Threads'],[/(^|\.)(x|twitter)\.com$/,'X'],[/instagram\.com$/,'Instagram'],[/(facebook\.com|fb\.watch)$/,'Facebook'],[/tiktok\.com$/,'TikTok'],[/linkedin\.com$/,'LinkedIn'],[/(youtube\.com|youtu\.be)$/,'YouTube'],[/reddit\.com$/,'Reddit']];
 
@@ -258,7 +265,7 @@ const dbDel = (store, id) => tx(store, 'readwrite', s => { s.delete(id); });
 const dbGet = (store, id) => tx(store, 'readonly', s => s.get(id));
 const dbClear = store => tx(store, 'readwrite', s => { s.clear(); });
 
-const DEFAULTS = {name:'', theme:'system', scale:1, quickSaveTo:null, nudge:true, detectAuthor:true, remind:true, remindAt:3, skipDays:3, foldLines:4, numberParts:true, backupShots:true, backupEvery:30, lastBackup:0, backupSnooze:0, welcomed:false, sortedLog:[]};
+const DEFAULTS = {name:'', theme:'system', scale:1, quickSaveTo:null, nudge:true, detectAuthor:true, remind:true, remindAt:3, skipDays:3, foldLines:4, numberParts:true, backupShots:true, backupVideos:false, backupEvery:30, lastBackup:0, backupSnooze:0, welcomed:false, sortedLog:[]};
 let posts = [], folders = [], S = {...DEFAULTS};
 async function saveSettings() { await dbPut('kv', {key:'settings', value:S}); }
 async function savePost(p) { p.updated = Date.now(); upsert(posts, p); await dbPut('posts', p); }
@@ -267,11 +274,26 @@ function upsert(arr, o) { const i = arr.findIndex(x => x.id === o.id); if (i < 0
 
 /* images: stored as blobs, shown with object URLs */
 const urlCache = new Map();
-async function imgUrl(id) {
+const kindOf = new Map();
+async function media(id) {
   if (urlCache.has(id)) return urlCache.get(id);
   const r = await dbGet('images', id);
-  if (!r) return '';
-  const u = URL.createObjectURL(r.blob); urlCache.set(id, u); return u;
+  if (!r) return null;
+  const m = {kind: r.kind || 'image', url: URL.createObjectURL(r.blob), poster: r.poster ? URL.createObjectURL(r.poster) : '', dur: r.dur || 0};
+  urlCache.set(id, m); return m;
+}
+async function imgUrl(id) { const m = await media(id); return m ? (m.kind === 'video' ? m.poster : m.url) : ''; }
+const fmtDur = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function makePoster(blob) {
+  return new Promise(res => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+    const u = URL.createObjectURL(blob); let fin = false;
+    const done = (b, d) => { if (fin) return; fin = true; URL.revokeObjectURL(u); res({poster: b, dur: d || 0}); };
+    v.onloadeddata = () => { try { v.currentTime = Math.min(0.6, (v.duration || 1) / 3); } catch (e) { done(null, v.duration); } };
+    v.onseeked = () => { try { const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => done(b, v.duration), 'image/jpeg', .8); } catch (e) { done(null, v.duration); } };
+    v.onerror = () => done(null, 0); setTimeout(() => done(null, v.duration), 8000);
+    v.src = u;
+  });
 }
 async function shrink(file) {
   const max = 1440;
@@ -285,10 +307,18 @@ async function shrink(file) {
 }
 async function addImages(files) {
   const ids = [];
-  for (const f of files) { if (!f.type.startsWith('image/')) continue; const blob = await shrink(f); const id = uid(); await dbPut('images', {id, blob}); ids.push(id); }
+  for (const f of files) {
+    if (f.type.startsWith('video/')) {
+      if (f.size > 200 * 1048576) { toast('That video is over 200 MB. Trim it on your phone first, then add it.'); continue; }
+      const {poster, dur} = await makePoster(f); const id = uid();
+      try { await dbPut('images', {id, blob: f, kind: 'video', poster, dur}); kindOf.set(id, 'video'); ids.push(id); } catch (e) { toast('Not enough space on this phone for that video.'); }
+      continue;
+    }
+    if (!f.type.startsWith('image/')) continue; const blob = await shrink(f); const id = uid(); await dbPut('images', {id, blob}); ids.push(id);
+  }
   return ids;
 }
-async function removeImages(ids) { for (const id of ids || []) { await dbDel('images', id); const u = urlCache.get(id); if (u) { URL.revokeObjectURL(u); urlCache.delete(id); } } }
+async function removeImages(ids) { for (const id of ids || []) { await dbDel('images', id); const m = urlCache.get(id); if (m) { URL.revokeObjectURL(m.url); if (m.poster) URL.revokeObjectURL(m.poster); urlCache.delete(id); } } }
 
 /* ---------- helpers ---------- */
 function parseLink(raw) {
@@ -304,6 +334,16 @@ function parseLink(raw) {
 }
 function authorFromText(t) { const m = (t || '').match(/(?:^|[\s(])@([A-Za-z0-9_.]{2,30})\b/); return m ? m[1].replace(/\.$/, '') : ''; }
 function fillLinkFrom(d, t) { const info = parseLink(t); if (!info) return; if (!d.url) { d.url = info.url; d.platform = info.platform; } if (!d.author && S.detectAuthor) { const a = info.author || authorFromText(t); if (a) d.author = '@' + a; } }
+function knownAuthors(q) {
+  q = (q || '').replace(/^@/, '').toLowerCase();
+  const seen = new Map();
+  for (const p of live().sort((a, b) => b.created - a.created)) { const h = handle(p.author); if (h && !seen.has(h.toLowerCase())) seen.set(h.toLowerCase(), h); }
+  const all = [...seen.values()];
+  if (!q) return all.slice(0, 5);
+  if (all.some(h => h.toLowerCase() === q)) return [];
+  return [...all.filter(h => h.toLowerCase().startsWith(q)), ...all.filter(h => !h.toLowerCase().startsWith(q) && h.toLowerCase().includes(q))].slice(0, 5);
+}
+const suggChips = (list, act) => list.length ? `<div class="mchips" style="margin-right:0;padding-right:0">${list.map(h => `<button class="mchip" data-act="${act}" data-v="${esc(h)}"><span class="av s" style="width:22px;height:22px;font-size:9px">${esc(initials({author: h}))}</span>@${esc(h)}</button>`).join('')}</div>` : '';
 const normUrl = u => { try { const x = new URL(u); return (x.hostname.replace(/^(www|m)\./,'').replace('threads.net','threads.com').replace('twitter.com','x.com') + x.pathname.replace(/\/+$/,'')).toLowerCase(); } catch (e) { return (u || '').toLowerCase(); } };
 const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/gi, m => { let u = m, tail = ''; while (/[).,!?;:'"]$/.test(u)) { tail = u.slice(-1) + tail; u = u.slice(0, -1); } const href = u.replace(/&amp;/g, '&'); return /^https?:\/\//i.test(href) ? `<a class="ulink" href="${esc(href)}" target="_blank" rel="noopener">${u}</a>${tail}` : m; });
 const shortUrl = u => { try { const x = new URL(u); return (x.hostname.replace(/^www\./,'') + x.pathname).replace(/\/$/,''); } catch (e) { return u; } };
@@ -373,7 +413,7 @@ function postCard(p, opts = {}) {
   const textHtml = p.text
     ? `<div class="txt clamp" data-open="${esc(p.id)}">${linkify(p.text.replace(/\n[ \t]*-{3,}[ \t]*\n/g, '\n\n'))}</div><button class="more${ps.length > 1 ? ' on' : ''}" data-open="${esc(p.id)}">Read more${ps.length > 1 ? ' · ' + ps.length + ' parts' : ''}</button>`
     : (p.url ? `<div class="linkbox" data-open="${esc(p.id)}">${ic('link', 18)}<span>${esc(shortUrl(p.url))}</span></div>${!f ? '<div class="hint">Unsorted · only the link is saved</div>' : ''}` : '');
-  const shots = (p.shots || []).length ? `<div class="shots">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}">`).join('')}</div>` : '';
+  const shots = (p.shots || []).length ? `<div class="shots">${p.shots.map((id, i) => `<span class="mw"><img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Picture ${i + 1}"></span>`).join('')}</div>` : '';
   const who = handle(p.author) || (p.platform === 'Web' ? 'Saved link' : p.platform);
   return `<article class="post">
 <div class="prow"><div class="lcol"><div class="av">${esc(initials(p))}</div>${hasNote ? '<div class="tline"></div>' : ''}</div>
@@ -388,8 +428,8 @@ ${hasNote ? `<div class="note"><div style="width:36px;display:flex;justify-conte
 function actions(p) {
   const f = folderOf(p);
   const fd = f ? `<span class="dot" style="background:${fcolor(f.color)}"></span>${esc(f.name)}` : `<span class="dot" style="background:var(--line2)"></span>Unsorted`;
-  const n = (p.shots || []).length;
-  return `<div class="acts"><span class="fd">${fd}${n ? ' · ' + plural(n, 'screenshot') : ''}</span>
+  const nv = (p.shots || []).filter(id => kindOf.get(id) === 'video').length, n = (p.shots || []).length - nv;
+  return `<div class="acts"><span class="fd">${fd}</span>
 <button class="ib" data-act="star" data-id="${esc(p.id)}" aria-label="${p.star ? 'Unstar' : 'Star'}" aria-pressed="${!!p.star}">${p.star ? icFill('star', 20) : `<span style="color:var(--mut)">${ic('star', 20, 1.8)}</span>`}</button>
 ${/^https:\/\//i.test(p.url || '') ? `<a class="ib" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open original post" style="color:var(--mut)">${ic('open', 20)}</a>` : ''}
 <button class="ib" data-act="menu" data-id="${esc(p.id)}" aria-label="More" style="color:var(--mut)">${ic('more', 20)}</button></div>`;
@@ -502,8 +542,8 @@ function unsortedScreen() {
   const fs = sortedFolders();
   const item = p => {
     const body = p.text ? `<div class="txt" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px" data-open="${esc(p.id)}">${linkify(p.text)}</div>`
-      : `<div class="dash">${p.url ? `<div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mut);padding:0 2px">${ic('link', 15)}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(shortUrl(p.url))}</span></div>` : ''}<div style="display:flex;gap:8px"><button class="pastebtn" data-act="upaste" data-id="${esc(p.id)}">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="ushot" data-id="${esc(p.id)}">${ic('img', 17, 1.8)}Screenshot</button></div></div>`;
-    const shots = (p.shots || []).length ? `<div class="shots" style="margin-top:8px">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}" style="width:88px;height:112px">`).join('')}</div>` : '';
+      : `<div class="dash">${p.url ? `<div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mut);padding:0 2px">${ic('link', 15)}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(shortUrl(p.url))}</span></div>` : ''}<div style="display:flex;gap:8px"><button class="pastebtn" data-act="upaste" data-id="${esc(p.id)}">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="ushot" data-id="${esc(p.id)}">${ic('img', 17, 1.8)}Pic / video</button></div></div>`;
+    const shots = (p.shots || []).length ? `<div class="shots" style="margin-top:8px">${p.shots.map((id, i) => `<span class="mw"><img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Picture ${i + 1}" style="width:88px;height:112px"></span>`).join('')}</div>` : '';
     const sn = snoozed(p) ? `<div class="hint">Skipped until ${fmtDate(p.snoozeUntil)}</div>` : '';
     return `<article class="post" style="padding-bottom:14px"><div class="prow"><div class="av">${esc(initials(p))}</div><div style="flex:1;min-width:0">
 <div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span><button class="ib" style="width:32px;height:28px;margin:-4px -8px -4px 0;color:var(--mut)" data-act="menu" data-id="${esc(p.id)}" aria-label="More">${ic('more', 18)}</button></div>
@@ -553,10 +593,15 @@ function threadScreen(v) {
   const ps = parts(p.text), f = folderOf(p);
   const partHtml = ps.length ? ps.map((t, i) => `<div class="prow"><div class="lcol">${i === 0 ? `<div class="av">${esc(initials(p))}</div>` : '<div style="width:9px;height:9px;border-radius:5px;background:var(--line2);margin-top:6px"></div>'}${i < ps.length - 1 || p.note ? '<div class="tline" style="margin-top:4px"></div>' : ''}</div><div style="flex:1;min-width:0;padding-bottom:14px">${i === 0 ? `<div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span></div>` : ''}${ps.length > 1 && S.numberParts ? `<div style="font-size:.75rem;font-weight:600;color:var(--mut);margin-top:2px">${i + 1}/${ps.length}</div>` : ''}<div class="txt">${linkify(t)}</div></div></div>`).join('')
     : `<div class="prow"><div class="lcol"><div class="av">${esc(initials(p))}</div>${p.note ? '<div class="tline"></div>' : ''}</div><div style="flex:1;min-width:0;padding-bottom:14px"><div class="meta"><b>${esc(handle(p.author) || p.platform)}</b><span>${esc(p.platform)}</span><span class="when">${esc(rel(p.created))}</span></div>${p.url ? `<div class="linkbox">${ic('link', 18)}<span>${esc(shortUrl(p.url))}</span></div><div class="hint">Only the link is saved. Tap Edit to add the text.</div>` : ''}</div></div>`;
-  const shots = (p.shots || []).length ? `<div class="shots" style="margin:4px 0 14px 48px">${p.shots.map((id, i) => `<img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Screenshot ${i + 1}" style="width:160px;height:210px">`).join('')}</div>` : '';
+  const shots = (p.shots || []).length ? `<div class="shots" style="margin:4px 0 14px 48px">${p.shots.map((id, i) => `<span class="mw"><img data-img="${esc(id)}" data-lb="${esc(p.id)}" data-i="${i}" alt="Picture ${i + 1}" style="width:160px;height:210px"></span>`).join('')}</div>` : '';
   const tags = (p.tags || []).length ? `<div class="chips" style="margin:0 0 12px 48px">${p.tags.map(t => `<span class="chip" style="min-height:30px;font-size:.82rem;padding:0 10px">#${esc(t)}</span>`).join('')}</div>` : '';
   const note = p.note ? `<div class="note"><div style="width:36px;display:flex;justify-content:center;flex:none"><div class="you">${esc(myInitial())}</div></div><div class="nc"><div class="nl"><b>You</b> · note</div><div class="txt">${linkify(p.note)}</div></div></div>` : '';
-  return `<div class="screen">${bar(ps.length > 1 ? 'Thread' : 'Post', `<button class="ib" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit">${ic('edit', 21, 1.8)}</button>`)}<main class="scroll" id="main"><div class="wrapc" style="padding:14px 16px 24px">${partHtml}${shots}${tags}${note}<div style="margin-left:${p.note ? 38 : 0}px">${actions(p)}</div><div class="hint" style="margin-top:10px">Saved ${fmtDate(p.created)}${f ? ' in ' + esc(f.name) : ' · Unsorted'}</div>${embedFor(p) ? `<div class="orig" id="orig"><button class="btn sec" data-act="showOrig" data-id="${esc(p.id)}">${ic('play', 18, 2)}Show original post</button><div class="hint" style="text-align:center;margin:0">Plays the video and shows all the pictures from ${esc(p.platform)}. Needs internet.</div></div>` : ''}</div></main></div>`;
+  return `<div class="screen">${bar(ps.length > 1 ? 'Thread' : 'Post', `<button class="ib" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit">${ic('edit', 21, 1.8)}</button>`)}<main class="scroll" id="main"><div class="wrapc" style="padding:14px 16px 24px">${partHtml}${shots}${tags}${note}<div style="margin-left:${p.note ? 38 : 0}px">${actions(p)}</div><div class="hint" style="margin-top:10px">Saved ${fmtDate(p.created)}${f ? ' in ' + esc(f.name) : ' · Unsorted'}</div>${embedFor(p) ? `<div class="orig" id="orig"><button class="btn sec" data-act="showOrig" data-id="${esc(p.id)}">${ic('play', 18, 2)}Show original post</button><div class="hint" style="text-align:center;margin:0">Plays the video and shows all the pictures from ${esc(p.platform)}. Needs internet.</div></div>` : (p.platform === 'Threads' && /\/share\//.test(p.url || '') ? `<div class="orig"><a class="btn sec" href="${esc(p.url)}" target="_blank" rel="noopener" style="text-decoration:none">${ic('play', 18, 2)}Watch on Threads ↗</a><div class="hint" style="text-align:center;margin:0">This is a Threads share link, which can’t be shown inside Laci. It opens the post in Threads, where the video plays.</div></div>` : '')}</div></main></div>`;
+}
+function authorHelp(d) {
+  const a = (d.author || '').trim(), info = parseLink(d.url);
+  if (!a && info) return `<div style="font-size:.82rem;color:var(--mut);margin-bottom:8px;line-height:1.4">This link doesn’t include the author. Type their @name${knownAuthors('').length ? ', or tap one you’ve saved before' : ''}.</div>${suggChips(knownAuthors(''), 'dasug')}`;
+  return a ? suggChips(knownAuthors(a), 'dasug') : '';
 }
 function detailsScreen(v) {
   const d = v.draft, fs = sortedFolders();
@@ -565,14 +610,15 @@ function detailsScreen(v) {
   return `<div class="screen">${bar(v.isNew ? 'Add details' : 'Edit post', `<button class="btn sm" style="margin-right:4px" data-act="dsave">Done</button>`)}
 <main class="scroll" id="main"><div class="wrapc form">
 <label class="field"><span class="lbl">Link</span><input data-d="url" value="${esc(d.url)}" inputmode="url" placeholder="https://www.threads.com/@…" autocomplete="off"></label>
-<div class="two"><label class="field"><span class="lbl">Platform</span><select data-d="platform">${PLATS.map(x => `<option${x === d.platform ? ' selected' : ''}>${x}</option>`).join('')}</select></label><label class="field"><span class="lbl">Author</span><input data-d="author" value="${esc(d.author)}" placeholder="@username" autocomplete="off"></label></div>
+<div class="two"><label class="field"><span class="lbl">Platform</span><select data-d="platform">${PLATS.map(x => `<option${x === d.platform ? ' selected' : ''}>${x}</option>`).join('')}</select></label><label class="field"><span class="lbl">Author</span><input data-d="author" value="${esc(d.author)}" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+<div id="dAuthHelp" style="margin-top:-6px">${authorHelp(d)}</div>
 <label class="field"><span class="lbl"><span>Key text</span><span style="color:var(--faint)">Paragraphs stay as one post</span></span><textarea data-d="text" class="grow" placeholder="Paste the part worth keeping" style="min-height:120px;resize:none;overflow:hidden">${esc(d.text)}</textarea></label>
-<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="dpaste">${ic('clip', 17, 1.8)}Paste</button><button class="pastebtn" data-act="dpart">${ic('plus', 17, 1.8)}New part</button><button class="pastebtn" data-act="dshot">${ic('img', 17, 1.8)}Screenshot</button></div>
+<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="dpaste">${ic('clip', 17, 1.8)}Paste</button><button class="pastebtn" data-act="dpart">${ic('plus', 17, 1.8)}New part</button><button class="pastebtn" data-act="dshot">${ic('img', 17, 1.8)}Pic / video</button></div>
 <div style="font-size:.78rem;color:var(--mut);margin-top:-8px;line-height:1.4">Only a line with <b>---</b> splits a thread into parts. Tap New part to add one.</div>
 <label class="field"><span class="lbl">Your note</span><input data-d="note" value="${esc(d.note)}" placeholder="Why did you save this?" autocomplete="off"></label>
 <div class="field"><span class="lbl">Folder</span><div class="chips">${chip(null, 'Unsorted')}${fs.map(f => chip(f.id, f.name, f.color)).join('')}<button class="chip ghost" data-act="dnewfolder">+ New</button></div></div>
 <label class="field"><span class="lbl">Tags <span style="color:var(--faint)">separate with commas</span></span><input data-d="tags" value="${esc(d.tags)}" placeholder="prompting, tips" autocomplete="off"></label>
-<div class="field"><span class="lbl"><span>Screenshots</span><span style="color:var(--faint)">${shots.length} of 10</span></span><div class="sgrid">${shots.map((s, i) => `<div class="st"><img data-img="${esc(s.id)}" alt="Screenshot ${i + 1}"><button class="x" data-act="drmshot" data-v="${esc(s.id)}" aria-label="Remove screenshot ${i + 1}">✕</button></div>`).join('')}${shots.length < 10 ? `<button class="addst" data-act="dshot">${ic('img', 20, 1.8)}Add</button>` : ''}</div></div>
+<div class="field"><span class="lbl"><span>Pictures &amp; videos</span><span style="color:var(--faint)">${shots.length} of 10</span></span><div class="sgrid">${shots.map((s, i) => `<div class="st"><span class="mw" style="width:100%;height:100%"><img data-img="${esc(s.id)}" alt="Picture ${i + 1}"></span><button class="x" data-act="drmshot" data-v="${esc(s.id)}" aria-label="Remove item ${i + 1}">✕</button></div>`).join('')}${shots.length < 10 ? `<button class="addst" data-act="dshot">${ic('img', 20, 1.8)}Add</button>` : ''}</div></div>
 <div class="srow" style="padding:0;border:0"><div class="grow">Star this post</div><button class="tog${d.star ? ' on' : ''}" data-act="dstar" role="switch" aria-checked="${!!d.star}" aria-label="Star this post"><i></i></button></div>
 </div></main></div>`;
 }
@@ -585,7 +631,7 @@ function sortingScreen(v) {
 <main class="scroll" id="main"><div class="wrapc form" style="padding-top:18px">
 <div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:40px;height:40px;border-radius:20px">${esc(initials(p))}</div><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(handle(p.author) || p.platform)}</div><div style="font-size:.82rem;color:var(--mut)">${esc(p.platform)} · saved ${ago(p.created)}</div></div>${/^https:\/\//i.test(p.url || '') ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-weight:600;font-size:.9rem;text-decoration:none;padding:10px 4px">Open ↗</a>` : ''}</div>
 <label class="field"><span class="lbl">Key text</span><textarea id="sText" class="grow" placeholder="Paste the part worth keeping" style="resize:none;overflow:hidden">${esc(p.text || '')}</textarea></label>
-<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="spaste">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="sshot">${ic('img', 17, 1.8)}Screenshot${(p.shots || []).length ? ' (' + p.shots.length + ')' : ''}</button></div>
+<div style="display:flex;gap:8px;margin-top:-8px"><button class="pastebtn" data-act="spaste">${ic('clip', 17, 1.8)}Paste text</button><button class="pastebtn" data-act="sshot">${ic('img', 17, 1.8)}Pic / video${(p.shots || []).length ? ' (' + p.shots.length + ')' : ''}</button></div>
 <label class="field"><span class="lbl">Your note</span><input id="sNote" value="${esc(p.note || '')}" placeholder="Why did you save this?" autocomplete="off"></label>
 <div class="field"><span class="lbl">Tap a folder to file it${i < queue.length - 1 ? ' and go to the next' : ''}</span><div class="chips">${fs.map(f => `<button class="chip" data-act="sfile" data-v="${esc(f.id)}"><span class="dot" style="background:${fcolor(f.color)}"></span>${esc(f.name)}</button>`).join('')}<button class="chip ghost" data-act="sfilenew">+ New</button></div></div>
 </div></main>
@@ -598,8 +644,8 @@ function doneScreen(v) {
 <div class="foot" style="border:0"><button class="btn" style="flex:1" data-act="doneBack">Back to feed</button></div></div>`;
 }
 async function storageInfo() {
-  const imgs = await dbAll('images'); const b = imgs.reduce((a, r) => a + (r.blob?.size || 0), 0) + JSON.stringify(posts).length + JSON.stringify(folders).length;
-  return {count: imgs.length, bytes: b};
+  const imgs = await dbAll('images'); const vids = imgs.filter(r => r.kind === 'video'); const b = imgs.reduce((a, r) => a + (r.blob?.size || 0) + (r.poster?.size || 0), 0) + JSON.stringify(posts).length + JSON.stringify(folders).length;
+  return {count: imgs.length - vids.length, videos: vids.length, bytes: b, vbytes: vids.reduce((a, r) => a + (r.blob?.size || 0), 0)};
 }
 function settingsScreen(v) {
   const info = v.info || {count: 0, bytes: 0};
@@ -617,7 +663,7 @@ ${grp('Saving', [row('Quick save goes to', val(qs ? esc(qs.name) : 'Unsorted'), 
 ${grp('Sorting', [row('Remind me about Unsorted', tog('remind', 'Remind me about Unsorted'), 'The quiet row at the top of your feed'), row('Show the reminder when', val(S.remindAt + ' or more'), '', 'choose', 'data-v="remindAt"'), row('Skipped posts come back after', val(plural(S.skipDays, 'day')), '', 'choose', 'data-v="skipDays"')])}
 ${grp('Reading', [row('Fold long posts after', val(S.foldLines + ' lines'), '', 'choose', 'data-v="foldLines"'), row('Number thread parts', tog('numberParts', 'Number thread parts'), 'Shows 1/5, 2/5 and so on')])}
 ${grp('Folders', [row('Manage folders', val(plural(folders.length, 'folder')), '', 'go', 'data-v="tabFolders"')])}
-${grp('Your data', [row('Stored on this phone', val(fmtSize(info.bytes)), `${plural(live().length, 'post')} · ${plural(info.count, 'screenshot')}`), row('Backup and restore', val(S.lastBackup ? ago(S.lastBackup) : 'Never'), 'Last backup', 'go', 'data-v="backup"'), row('Recently deleted', val(deleted), 'Deleted posts are kept for 30 days', 'go', 'data-v="deleted"')], 'Laci keeps everything on this phone only. Back up now and then so you don’t lose posts if you change or lose your phone.')}
+${grp('Your data', [row('Stored on this phone', val(fmtSize(info.bytes)), `${plural(live().length, 'post')} · ${plural(info.count, 'picture')} · ${plural(info.videos || 0, 'video')}`), row('Backup and restore', val(S.lastBackup ? ago(S.lastBackup) : 'Never'), 'Last backup', 'go', 'data-v="backup"'), row('Recently deleted', val(deleted), 'Deleted posts are kept for 30 days', 'go', 'data-v="deleted"')], 'Laci keeps everything on this phone only. Back up now and then so you don’t lose posts if you change or lose your phone.')}
 ${grp('App', [installPrompt ? row('Install Laci', val('Add to home screen'), 'Opens full screen with its own icon', 'install') : row('Install Laci', '', isStandalone() ? 'Laci is installed on this phone' : 'In Chrome, tap ⋮ then “Add to home screen” or “Install app”'), row('Version', val(VERSION)), `<button class="srow" data-act="wipe" style="color:var(--danger)"><div class="grow"><div>Delete all posts</div><div class="t2">Removes every post, note and screenshot</div></div></button>`])}
 </div></div></main></div>`;
 }
@@ -628,8 +674,8 @@ function backupScreen(v) {
   return `<div class="screen">${bar()}<main class="scroll" id="main"><div class="wrapc"><div style="padding:0 20px 18px"><h1 class="serif" style="margin:0;font-size:40px;line-height:1">Backup</h1><div style="color:var(--mut);margin-top:8px;line-height:1.45">Everything in Laci lives on this phone. A backup file keeps a copy somewhere safe, like Google Drive.</div></div>
 <div style="padding:0 16px 32px;display:flex;flex-direction:column;gap:22px">
 <div class="box" style="border-radius:18px;padding:18px;align-items:center"><div style="width:52px;height:52px;flex:none;border-radius:26px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center">${ic('shield', 26, 1.8)}</div><div style="flex:1"><div style="font-size:1.05rem;font-weight:600">${S.lastBackup ? 'Last backup ' + ago(S.lastBackup) : 'No backup yet'}</div><div style="font-size:.88rem;color:var(--mut)">${S.lastBackup ? (since ? plural(since, 'post') + ' added since then' : 'Nothing new since then') : plural(n, 'post') + ' not backed up'}</div></div></div>
-<div style="display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="doBackup" ${n ? '' : 'disabled style="opacity:.4"'}>${ic('dl', 20, 2)}Back up now</button><div style="font-size:.82rem;color:var(--mut);text-align:center">${plural(n, 'post')} · ${plural(folders.length, 'folder')} · ${plural(info.count, 'screenshot')} · about ${fmtSize(S.backupShots ? info.bytes * 1.37 : JSON.stringify(posts).length)}</div></div>
-<div class="group"><div class="gt">Backup options</div><div class="gb"><div class="srow"><div class="grow"><div>Include screenshots</div><div class="t2">Turn off for a much smaller file</div></div>${tog('backupShots', 'Include screenshots')}</div><button class="srow" data-act="choose" data-v="backupEvery"><div class="grow">Remind me to back up</div><span class="val">${remind}</span><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><button class="btn" data-act="doBackup" ${n ? '' : 'disabled style="opacity:.4"'}>${ic('dl', 20, 2)}Back up now</button><div style="font-size:.82rem;color:var(--mut);text-align:center">${plural(n, 'post')} · ${plural(folders.length, 'folder')} · ${plural(info.count, 'picture')}${info.videos ? ' · ' + plural(info.videos, 'video') : ''} · about ${fmtSize(S.backupShots ? (info.bytes - (S.backupVideos ? 0 : (info.vbytes || 0))) * 1.37 : JSON.stringify(posts).length)}</div></div>
+<div class="group"><div class="gt">Backup options</div><div class="gb"><div class="srow"><div class="grow"><div>Include pictures</div><div class="t2">Turn off for a much smaller file</div></div>${tog('backupShots', 'Include pictures')}</div><div class="srow"><div class="grow"><div>Include videos</div><div class="t2">Videos make backups very big. Off keeps the file small</div></div>${tog('backupVideos', 'Include videos')}</div><button class="srow" data-act="choose" data-v="backupEvery"><div class="grow">Remind me to back up</div><span class="val">${remind}</span><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button></div></div>
 <div class="group"><div class="gt">Restore</div><div class="gb"><button class="srow" data-act="go" data-v="restore"><div class="grow"><div>Restore from a backup file</div><div class="t2">Use this on a new phone, or to bring posts back</div></div><span style="color:var(--faint)">${ic('right', 16, 2)}</span></button></div></div>
 </div></div></main></div>`;
 }
@@ -649,7 +695,7 @@ function restoreScreen(v) {
   } else {
     const newCount = r.posts.filter(p => !posts.some(x => x.id === p.id || (p.url && x.url && normUrl(x.url) === normUrl(p.url)))).length;
     body = `<div style="padding:0 16px 24px;display:flex;flex-direction:column;gap:16px">
-<div class="box" style="align-items:center;border-radius:16px;padding:14px"><div style="width:52px;height:64px;flex:none;border-radius:10px;border:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px"><span class="serif" style="font-size:17px">Laci</span></div><div style="flex:1;min-width:0"><div style="font-weight:600">Backup from ${r.date ? fmtDate(r.date) : 'an earlier version'}</div><div style="font-size:.82rem;color:var(--mut);line-height:1.45">${plural(r.posts.length, 'post')} · ${plural(r.folders.length, 'folder')} · ${plural(Object.keys(r.images).length, 'screenshot')}${r.old ? '<br>From the old version: screenshots can’t be moved, text and notes can.' : ''}</div></div><button style="font-weight:600;font-size:.9rem;padding:10px 4px" data-act="restoreReset">Change</button></div>
+<div class="box" style="align-items:center;border-radius:16px;padding:14px"><div style="width:52px;height:64px;flex:none;border-radius:10px;border:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px"><span class="serif" style="font-size:17px">Laci</span></div><div style="flex:1;min-width:0"><div style="font-weight:600">Backup from ${r.date ? fmtDate(r.date) : 'an earlier version'}</div><div style="font-size:.82rem;color:var(--mut);line-height:1.45">${plural(r.posts.length, 'post')} · ${plural(r.folders.length, 'folder')} · ${plural(Object.keys(r.images).length, 'picture')}${r.old ? '<br>From the old version: screenshots can’t be moved, text and notes can.' : ''}</div></div><button style="font-weight:600;font-size:.9rem;padding:10px 4px" data-act="restoreReset">Change</button></div>
 <div class="lbl">How should Laci restore it?</div>
 <button class="radio${v.mode !== 'replace' ? ' on' : ''}" data-act="rmode" data-v="merge"><span class="rd"></span><span style="flex:1"><span style="display:block;font-weight:600">Add to what’s here</span><span style="display:block;font-size:.88rem;color:var(--mut);line-height:1.45;margin-top:2px">Brings back ${plural(newCount, 'missing post')} and skips ones you already have. Nothing is deleted.</span></span></button>
 <button class="radio${v.mode === 'replace' ? ' on' : ''}" data-act="rmode" data-v="replace"><span class="rd"></span><span style="flex:1"><span style="display:block;font-weight:600">Replace everything</span><span style="display:block;font-size:.88rem;color:var(--mut);line-height:1.45;margin-top:2px">Deletes the ${plural(live().length, 'post')} in Laci now and uses only the backup.</span></span></button></div>`;
@@ -679,17 +725,21 @@ function quickParts(v) {
   let msg = '';
   if (v.err) msg = `<div class="box err">${'<span style="color:var(--danger)">' + ic('link', 20) + '</span>'}<div style="flex:1"><div style="font-weight:600;color:var(--danger)">That isn’t a link</div><div style="font-size:.88rem;color:var(--mut);line-height:1.45">In Threads or X, tap Share on the post, then Copy link, and paste it here. Want to keep just the text? Use Add details.</div></div></div>`;
   else if (dup) { const f = folderOf(dup); msg = `<div class="box"><div class="av s" style="width:34px;height:34px">${esc(initials(dup))}</div><div style="flex:1"><div style="font-weight:600">Already in your laci</div><div style="font-size:.88rem;color:var(--mut);line-height:1.4">Saved ${fmtDate(dup.created)}${f ? ' in <span style="color:var(--ink)">' + esc(f.name) + '</span>' : ' in Unsorted'}${dup.note ? ', with your note' : ''}.</div></div></div>`; }
-  else if (info) { const au = S.detectAuthor ? (info.author || authorFromText(v.shareText || '')) : ''; msg = `<div class="box" style="align-items:center"><div class="av s">${esc(initials({author: au, platform: info.platform}))}</div><div style="flex:1;font-size:.9rem">${au ? `<b>${esc(au)}</b><span style="color:var(--mut)"> · ${esc(info.platform)}</span>` : `<b>${esc(info.platform)}</b><span style="color:var(--mut)"> link</span>`}</div><span style="font-size:.82rem;color:var(--mut)">Found</span></div>`; }
+  else if (info && !quickAuthor(v, info)) msg = `<div class="box" style="align-items:center"><div class="av s">${esc(info.platform[0])}</div><div style="flex:1;font-size:.9rem"><b>${esc(info.platform)}</b><span style="color:var(--mut)"> link · no username in it</span></div></div>`;
+  else if (info) { const au = quickAuthor(v, info); msg = `<div class="box" style="align-items:center"><div class="av s">${esc(initials({author: au, platform: info.platform}))}</div><div style="flex:1;font-size:.9rem">${au ? `<b>${esc(au)}</b><span style="color:var(--mut)"> · ${esc(info.platform)}</span>` : `<b>${esc(info.platform)}</b><span style="color:var(--mut)"> link</span>`}</div><span style="font-size:.82rem;color:var(--mut)">Found</span></div>`; }
   const btns = dup ? `<button class="btn sec" style="flex:1" data-act="qsave" data-force="1">Save again</button><button class="btn" style="flex:1" data-act="qopen" data-id="${esc(dup.id)}">Open it</button>`
     : `<button class="btn sec" style="flex:1" data-act="qdetails">Add details</button><button class="btn${v.value.trim() ? '' : ' dis'}" style="flex:1" data-act="qsave">Save</button>`;
-  return {msg, btns};
+  return {msg, btns, needAuthor: !!(info && !dup && !v.err && !quickAuthor(v, info, true))};
 }
+function quickAuthor(v, info, ignoreTyped) { if (!ignoreTyped && v.author) return handle(v.author.trim()); return S.detectAuthor ? (info.author || authorFromText(v.shareText || '')) : ''; }
+const quickSugg = v => suggChips(knownAuthors(v.author || ''), 'qasug');
 function quickSheet(v) {
-  const {msg, btns} = quickParts(v);
+  const {msg, btns, needAuthor} = quickParts(v);
   const qs = S.quickSaveTo && folders.find(f => f.id === S.quickSaveTo);
   return sheetWrap(`<div class="sh"><h2>Save a post</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb">
 <label class="field"><span class="lbl">Link</span><div style="display:flex;gap:8px"><input id="qUrl" value="${esc(v.value)}" inputmode="url" placeholder="Paste a link" autocomplete="off" style="flex:1"><button class="btn sec sm" style="min-height:46px" data-act="qpaste">${ic('clip', 17, 1.8)}Paste</button></div></label>
-<div id="qMsg">${msg}</div>
+ <div id="qMsg">${msg}</div>
+<div id="qAuth" style="display:${needAuthor ? 'flex' : 'none'};flex-direction:column;gap:8px"><label class="field"><span class="lbl"><span>Author</span><span style="color:var(--faint)">Threads share links don’t include it</span></span><input id="qAuthor" value="${esc(v.author || '')}" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div id="qSugg">${quickSugg(v)}</div></div>
 <div id="qBtns" style="display:flex;gap:10px">${btns}</div>
 <div style="font-size:.82rem;color:var(--mut);text-align:center">Save goes to ${qs ? esc(qs.name) : 'Unsorted'}. You can sort it later.</div></div>`, 'Save a post');
 }
@@ -704,11 +754,12 @@ function folderPickSheet(v) {
   const r = (id, label, color) => `<button class="mrow" data-act="fpick" data-v="${esc(id || '')}"><span style="width:20px;display:flex;justify-content:center">${color ? `<span class="dot" style="width:9px;height:9px;background:${fcolor(color)}"></span>` : ic('inbox', 18, 1.8)}</span><span class="n">${esc(label)}</span>${(v.current || null) === id ? ic('check', 18, 2.4) : ''}</button>`;
   return sheetWrap(`<div class="sh"><h2>${esc(v.title || 'Move to folder')}</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div>${v.noUnsorted ? '' : r(null, 'Unsorted')}${sortedFolders().map(f => r(f.id, f.name, f.color)).join('')}<button class="mrow" style="color:var(--mut)" data-act="fpicknew">${ic('plus', 20, 1.8)}<span class="n">New folder</span></button>`, v.title || 'Move to folder');
 }
+function colorPickSheet(v) { const f = folders.find(x => x.id === v.fid); return sheetWrap(`<div class="sh"><h2>Colour for ${esc(f ? f.name : 'folder')}</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb" style="padding-bottom:8px">${colorGrid(f ? f.color : '', 'cpcolor')}</div>`, 'Folder colour'); }
 function newFolderSheet(v) {
   const c = v.color || COLORS[folders.length % COLORS.length];
   return sheetWrap(`<div class="sh"><h2>New folder</h2><button class="ib" data-act="back" aria-label="Close">${ic('close', 22, 2)}</button></div><div class="sb">
 <label class="field"><span class="lbl">Name</span><input id="nfName" placeholder="e.g. Recipes" autocomplete="off" maxlength="40" value="${esc(v.name || '')}"></label>
-<div class="field"><span class="lbl">Colour</span><div style="display:flex;gap:10px;flex-wrap:wrap">${COLORS.map(k => `<button data-act="nfcolor" data-v="${k}" aria-label="${k}" aria-pressed="${k === c}" style="width:40px;height:40px;border-radius:20px;background:${fcolor(k)};display:flex;align-items:center;justify-content:center;color:#000;${k === c ? 'box-shadow:0 0 0 3px var(--surf2),0 0 0 5px var(--ink)' : ''}">${k === c ? ic('check', 18, 2.6) : ''}</button>`).join('')}</div></div>
+<div class="field"><span class="lbl">Colour</span>${colorGrid(c, 'nfcolor')}</div>
 <button class="btn" data-act="nfsave">Create folder</button></div>`, 'New folder');
 }
 function choiceSheet(v) {
@@ -722,7 +773,7 @@ function profileSheet() {
 }
 function lightbox(v) {
   const p = posts.find(x => x.id === v.id); const ids = p ? p.shots || [] : [];
-  return `<div class="lb" role="dialog" aria-modal="true" aria-label="Screenshots"><div class="lbt"><span style="font-size:.9rem;padding-left:8px" id="lbCount">${v.i + 1} / ${ids.length}</span><button class="ib" data-act="back" aria-label="Close" style="color:#fff">${ic('close', 24, 2)}</button></div><div class="imgs" id="lbImgs">${ids.map((id, i) => `<div><img data-img="${esc(id)}" alt="Screenshot ${i + 1}"></div>`).join('')}</div></div>`;
+  return `<div class="lb" role="dialog" aria-modal="true" aria-label="Pictures and videos"><div class="lbt"><span style="font-size:.9rem;padding-left:8px" id="lbCount">${v.i + 1} / ${ids.length}</span><button class="ib" data-act="back" aria-label="Close" style="color:#fff">${ic('close', 24, 2)}</button></div><div class="imgs" id="lbImgs">${ids.map((id, i) => `<div data-lbm="${esc(id)}"></div>`).join('')}</div></div>`;
 }
 
 /* ---------- render ---------- */
@@ -741,14 +792,14 @@ function render() {
   const sameKey = root.dataset.key === key;
   root.innerHTML = html; root.dataset.key = key;
   const sheetV = t && !t.screen ? t : null;
-  $('#layer').innerHTML = sheetV ? ({switcher: switcherSheet, quick: quickSheet, menu: menuSheet, fpick: folderPickSheet, newfolder: newFolderSheet, choice: choiceSheet, confirm: confirmSheet, profile: profileSheet, lightbox})[sheetV.sheet](sheetV) : '';
+  $('#layer').innerHTML = sheetV ? ({switcher: switcherSheet, quick: quickSheet, menu: menuSheet, fpick: folderPickSheet, newfolder: newFolderSheet, colorpick: colorPickSheet, choice: choiceSheet, confirm: confirmSheet, profile: profileSheet, lightbox})[sheetV.sheet](sheetV) : '';
   const m = $('#main');
   if (m && lastScroll[key] && (sameKey || !screenV)) m.scrollTop = lastScroll[key];
   afterRender(sheetV);
 }
 function growTA(ta) { if (!ta) return; ta.style.height = 'auto'; ta.style.height = Math.max(ta.id === 'sText' ? 96 : 120, ta.scrollHeight + 2) + 'px'; }
 function toEnd(ta) { if (!ta) return; growTA(ta); const n = ta.value.length; try { ta.setSelectionRange(n, n); } catch (e) {} requestAnimationFrame(() => { const m = $('#main'); const r = ta.getBoundingClientRect(), mr = m.getBoundingClientRect(); m.scrollTo({top: m.scrollTop + (r.bottom - mr.bottom) + 120, behavior: 'smooth'}); }); }
-function loadImgs() { document.querySelectorAll('img[data-img]').forEach(async img => { if (!img.src) img.src = await imgUrl(img.dataset.img); }); }
+function loadImgs() { document.querySelectorAll('img[data-img]').forEach(async img => { if (img.src) return; const m = await media(img.dataset.img); if (!m) return; img.src = m.kind === 'video' ? (m.poster || '') : m.url; if (m.kind === 'video') { const w = img.parentElement; w.classList.add('vid'); w.dataset.dur = fmtDur(m.dur); if (!m.poster) img.style.background = '#222'; } }); }
 function afterRender(sheetV) {
   loadImgs();
   document.querySelectorAll('textarea.grow').forEach(ta => { growTA(ta); ta.addEventListener('input', () => growTA(ta)); });
@@ -756,12 +807,15 @@ function afterRender(sheetV) {
   requestAnimationFrame(() => document.querySelectorAll('.txt.clamp').forEach(el => { if (el.scrollHeight > el.clientHeight + 2) { const m = el.nextElementSibling; if (m && m.classList.contains('more')) m.classList.add('on'); } }));
   const m = $('#main'), h = $('#hdr');
   if (m && h) m.addEventListener('scroll', () => h.classList.toggle('small', m.scrollTop > 40), {passive: true});
-  if (sheetV && sheetV.sheet === 'lightbox') { const box = $('#lbImgs'); requestAnimationFrame(() => { box.scrollLeft = box.clientWidth * sheetV.i; }); box.addEventListener('scroll', () => { const i = Math.round(box.scrollLeft / box.clientWidth); $('#lbCount').textContent = `${i + 1} / ${box.children.length}`; }, {passive: true}); }
-  if (sheetV && sheetV.sheet === 'quick') { const q = $('#qUrl'); if (sheetV.focus !== false) { q.focus(); sheetV.focus = false; } q.addEventListener('input', () => { sheetV.value = q.value; sheetV.err = false; const pp = quickParts(sheetV); $('#qMsg').innerHTML = pp.msg; $('#qBtns').innerHTML = pp.btns; }); q.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('qsave', q); }); }
+  if (sheetV && sheetV.sheet === 'lightbox') { document.querySelectorAll('[data-lbm]').forEach(async (el, k) => { const m = await media(el.dataset.lbm); if (!m) return; el.innerHTML = m.kind === 'video' ? `<video controls playsinline preload="metadata" src="${m.url}"${m.poster ? ` poster="${m.poster}"` : ''} style="max-width:100%;max-height:100%;border-radius:6px"></video>` : `<img src="${m.url}" alt="Picture ${k + 1}">`; }); const box = $('#lbImgs'); box.addEventListener('scroll', () => box.querySelectorAll('video').forEach(vd => { const r = vd.getBoundingClientRect(); if (r.left < -50 || r.left > innerWidth - 50) vd.pause(); }), {passive: true}); requestAnimationFrame(() => { box.scrollLeft = box.clientWidth * sheetV.i; }); box.addEventListener('scroll', () => { const i = Math.round(box.scrollLeft / box.clientWidth); $('#lbCount').textContent = `${i + 1} / ${box.children.length}`; }, {passive: true}); }
+  if (sheetV && sheetV.sheet === 'quick') { const q = $('#qUrl'); if (sheetV.focus !== false && !sheetV.value) { q.focus(); sheetV.focus = false; } q.addEventListener('input', () => { sheetV.value = q.value; sheetV.err = false; const pp = quickParts(sheetV); $('#qMsg').innerHTML = pp.msg; $('#qBtns').innerHTML = pp.btns; $('#qAuth').style.display = pp.needAuthor ? 'flex' : 'none'; });
+    const qa = $('#qAuthor'); qa.addEventListener('input', () => { sheetV.author = qa.value; $('#qSugg').innerHTML = quickSugg(sheetV); const pp = quickParts(sheetV); $('#qMsg').innerHTML = pp.msg; }); qa.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('qsave', qa); });
+    if (sheetV.focusAuthor && quickParts(sheetV).needAuthor) { sheetV.focusAuthor = false; qa.focus(); } q.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('qsave', q); }); }
   if (sheetV && sheetV.sheet === 'newfolder') { const n = $('#nfName'); if (!sheetV.focused) { n.focus(); sheetV.focused = true; } n.addEventListener('input', () => { sheetV.name = n.value; }); n.addEventListener('keydown', e => { if (e.key === 'Enter') doAct('nfsave', n); }); }
   if (sheetV && sheetV.sheet === 'profile') $('#pfName').focus();
   const q = $('#q'); if (q) { q.addEventListener('input', () => { searchQ = q.value; $('#results').innerHTML = searchResults(); loadImgs(); }); }
   const d = top() && top().screen === 'details' ? top() : null;
+  if (d) document.querySelectorAll('[data-d=author],[data-d=url]').forEach(el => el.addEventListener('input', () => setTimeout(() => { const h = $('#dAuthHelp'); if (h) h.innerHTML = authorHelp(d.draft); }, 0)));
   if (d) document.querySelectorAll('[data-d]').forEach(el => el.addEventListener('input', () => { d.draft[el.dataset.d] = el.value; d.dirty = true; if (el.dataset.d === 'url') { const info = parseLink(el.value); if (info) { const pl = document.querySelector('[data-d=platform]'); pl.value = info.platform; d.draft.platform = info.platform; const au = document.querySelector('[data-d=author]'); if (!au.value && S.detectAuthor && info.author) { au.value = '@' + info.author; d.draft.author = '@' + info.author; } } } }));
   document.querySelectorAll('[data-fname]').forEach(el => el.addEventListener('change', async () => { const f = folders.find(x => x.id === el.dataset.fname); const n = el.value.trim(); if (f && n && n !== f.name) { f.name = n; await saveFolder(f); } }));
 }
@@ -789,7 +843,7 @@ async function createPost(fields) {
 async function quickSave(force) {
   const v = top(); const info = parseLink(v.value);
   if (!info) { v.err = true; render(); return; }
-  const p = await createPost({url: info.url, platform: info.platform, author: S.detectAuthor ? (info.author || authorFromText(v.shareText || v.value)) : '', folderId: S.quickSaveTo || null});
+  const p = await createPost({url: info.url, platform: info.platform, author: quickAuthor(v, info) || (S.detectAuthor ? authorFromText(v.value) : ''), folderId: S.quickSaveTo || null});
   if (!S.welcomed) { S.welcomed = true; await saveSettings(); }
   back();
   setTimeout(() => { if (S.nudge) toast(`Saved to ${folderOf(p)?.name || 'Unsorted'}`, 'Add note or folder', () => openDetails(p), 6000); else toast(`Saved to ${folderOf(p)?.name || 'Unsorted'}`); }, 60);
@@ -821,7 +875,8 @@ async function sortStep(v, action, folderId) {
 async function makeBackup() {
   const L = live(), out = {app: 'laci', version: 1, exported: Date.now(), folders, posts: L, settings: {name: S.name}, images: {}};
   if (S.backupShots) {
-    for (const p of L) for (const id of p.shots || []) { const r = await dbGet('images', id); if (r) out.images[id] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(r.blob); }); }
+    out.posts = [];
+    for (const p of L) { const keep = []; for (const id of p.shots || []) { const r = await dbGet('images', id); if (!r || (r.kind === 'video' && !S.backupVideos)) continue; out.images[id] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(r.blob); }); keep.push(id); } out.posts.push({...p, shots: keep}); }
   } else out.posts = L.map(p => ({...p, shots: []}));
   const d = new Date(), name = `laci-backup-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
   return {file: new File([JSON.stringify(out)], name, {type: 'application/json'}), posts: L.length};
@@ -834,7 +889,7 @@ function parseBackup(text) {
   const colorMap = {'#2f4bff': 'blue', '#13a36e': 'green', '#ff6b2c': 'orange', '#7b4ce0': 'purple', '#e8457a': 'pink', '#0f8fa3': 'teal', '#c98f00': 'yellow', '#5b6573': 'grey'};
   const old = d.app !== 'laci';
   const fds = (Array.isArray(d.folders) ? d.folders : []).filter(f => f && typeof f.id === 'string').map((f, i) => ({id: str(f.id, 80), name: str(f.name, 40) || 'Folder', color: COLORS.includes(f.color) ? f.color : (colorMap[f.color] || COLORS[i % COLORS.length]), order: Number(f.order) || i, created: Number(f.created) || Date.now()}));
-  const images = {}; if (!old && d.images && typeof d.images === 'object') for (const [k, v] of Object.entries(d.images)) if (typeof v === 'string' && v.startsWith('data:image/')) images[k] = v;
+  const images = {}; if (!old && d.images && typeof d.images === 'object') for (const [k, v] of Object.entries(d.images)) if (typeof v === 'string' && (v.startsWith('data:image/') || v.startsWith('data:video/'))) images[k] = v;
   const ps = d.posts.filter(p => p && typeof p.id === 'string' && !p.sample).map(p => ({id: str(p.id, 80), url: /^https?:\/\//i.test(p.url || '') ? str(p.url, 2000) : '', platform: PLATS.includes(p.platform) ? p.platform : 'Web', author: handle(str(p.author, 80)), text: str(p.text), note: str(p.note, 4000), folderId: typeof p.folderId === 'string' ? p.folderId : null, tags: Array.isArray(p.tags) ? p.tags.map(t => str(t, 40)).filter(Boolean) : [], star: !!p.star, shots: old ? [] : (Array.isArray(p.shots) ? p.shots.filter(id => images[id]) : []), created: Number(p.created) || Date.now(), updated: Date.now(), deleted: 0, snoozeUntil: 0}));
   return {old, date: Number(d.exported) || 0, folders: fds, posts: ps, images};
 }
@@ -847,7 +902,7 @@ async function doRestore(v) {
   for (const p of r.posts) {
     if (!replace && posts.some(x => x.id === p.id || (p.url && x.url && normUrl(x.url) === normUrl(p.url)))) continue;
     const shots = [];
-    for (const id of p.shots) { try { const blob = await (await fetch(r.images[id])).blob(); const nid = uid(); await dbPut('images', {id: nid, blob}); shots.push(nid); } catch (e) {} }
+    for (const id of p.shots) { try { const blob = await (await fetch(r.images[id])).blob(); const nid = uid(); if (blob.type.startsWith('video/')) { const pv = await makePoster(blob); await dbPut('images', {id: nid, blob, kind: 'video', poster: pv.poster, dur: pv.dur}); kindOf.set(nid, 'video'); } else await dbPut('images', {id: nid, blob}); shots.push(nid); } catch (e) {} }
     p.shots = shots; p.folderId = p.folderId ? (idMap[p.folderId] || null) : null;
     await savePost(p); added++;
   }
@@ -900,10 +955,11 @@ async function doAct(act, el, e) {
     case 'menu': push({sheet: 'menu', id}); break;
     case 'edit': if (P_) openDetails(P_); break;
     /* quick save */
-    case 'qpaste': { const t = await readClipboard(); if (t != null) { T.value = t.trim(); T.err = false; render(); } break; }
+    case 'qpaste': { const t = await readClipboard(); if (t != null) { const info = parseLink(t); T.value = info ? info.url : t.trim(); if (!T.shareText) T.shareText = t; T.err = false; T.focusAuthor = true; render(); } break; }
+    case 'qasug': T.author = '@' + v; render(); break;
     case 'qsave': quickSave(el.dataset.force); break;
     case 'qopen': replaceTop({screen: 'thread', id}); break;
-    case 'qdetails': { const info = parseLink(T.value); const extra = info ? {url: info.url, platform: info.platform, author: S.detectAuthor && info.author ? '@' + info.author : ''} : {text: T.value.trim()}; replaceTop(detailsView(null, {isNew: true, draft: extra})); break; }
+    case 'qdetails': { const info = parseLink(T.value); const au = info ? quickAuthor(T, info) : ''; const extra = info ? {url: info.url, platform: info.platform, author: au ? '@' + au : ''} : {text: T.value.trim()}; replaceTop(detailsView(null, {isNew: true, draft: extra})); break; }
     /* menu */
     case 'showOrig': { const e2 = embedFor(P_); const box = $('#orig'); if (!e2 || !box) break; if (!navigator.onLine) { toast('You’re offline. Connect to the internet to see the original post.'); break; } box.innerHTML = `<div class="lbl"><span>Original post on ${esc(P_.platform)}</span><a class="ulink" href="${esc(P_.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--mut)">Open ↗</a></div>` + e2.html; loadEmbedScript(e2, box); break; }
     case 'medit': replaceTop(detailsView(P_)); break;
@@ -938,7 +994,8 @@ async function doAct(act, el, e) {
     }
     /* folders screen */
     case 'fedit': folderEdit = !folderEdit; render(); break;
-    case 'fcolor': { const f = folders.find(x => x.id === v); f.color = COLORS[(COLORS.indexOf(f.color) + 1) % COLORS.length]; await saveFolder(f); render(); break; }
+    case 'fcolor': push({sheet: 'colorpick', fid: v}); break;
+    case 'cpcolor': { const f = folders.find(x => x.id === T.fid); if (f) { f.color = v; await saveFolder(f); } back(); break; }
     case 'fup': { const fs = sortedFolders(); const i = fs.findIndex(x => x.id === v); if (i > 0) { fs.splice(i - 1, 0, fs.splice(i, 1)[0]); for (let k = 0; k < fs.length; k++) { fs[k].order = k; await saveFolder(fs[k]); } render(); } break; }
     case 'fdel': { const f = folders.find(x => x.id === v); const n = live().filter(p => p.folderId === v).length; push({sheet: 'confirm', title: `Delete “${f.name}”?`, text: n ? `Its ${plural(n, 'post')} will move to Unsorted. Nothing else is deleted.` : 'This folder is empty.', ok: 'Delete folder', danger: true, run: async () => { for (const p of posts.filter(p => p.folderId === v)) { p.folderId = null; await savePost(p); } folders = folders.filter(x => x.id !== v); await dbDel('folders', v); if (filter === v) filter = 'all'; if (S.quickSaveTo === v) { S.quickSaveTo = null; await saveSettings(); } }}); break; }
     case 'cok': { const run = T.run; back(); await run(); setTimeout(render, 40); break; }
@@ -958,6 +1015,7 @@ async function doAct(act, el, e) {
       break;
     }
     case 'dpaste': { const t = await readClipboard(); if (t) { fillLinkFrom(T.draft, t); T.draft.text = (T.draft.text ? T.draft.text.trimEnd() + '\n\n' : '') + t.trim(); T.dirty = true; T.scrollEnd = '[data-d=text]'; render(); } break; }
+    case 'dasug': { T.draft.author = '@' + v; T.dirty = true; const inp = document.querySelector('[data-d=author]'); if (inp) inp.value = T.draft.author; $('#dAuthHelp').innerHTML = authorHelp(T.draft); break; }
     case 'dpart': { T.draft.text = (T.draft.text || '').trimEnd() + SPLIT; T.dirty = true; T.scrollEnd = '[data-d=text]'; render(); const ta = document.querySelector('[data-d=text]'); ta.focus(); break; }
     case 'dshot': pickImages(async files => { const room = 10 - T.draft.shots.length - T.draft.newShots.length; if (files.length > room) toast(`Only ${room} more screenshot${room === 1 ? '' : 's'} fit.`); const ids = await addImages(files.slice(0, room)); T.draft.newShots.push(...ids); T.dirty = true; render(); }); break;
     case 'drmshot': { const d = T.draft; if (d.newShots.includes(v)) { d.newShots = d.newShots.filter(x => x !== v); removeImages([v]); } else { d.shots = d.shots.filter(x => x !== v); d.removed.push(v); } T.dirty = true; render(); break; }
@@ -966,7 +1024,7 @@ async function doAct(act, el, e) {
     case 'dstar': T.draft.star = !T.draft.star; T.dirty = true; render(); break;
     /* sorting */
     case 'spaste': { const t = await readClipboard(); if (t) { const ta = $('#sText'); ta.value = (ta.value ? ta.value.trimEnd() + '\n\n' : '') + t.trim(); toEnd(ta); } break; }
-    case 'sshot': { const p = posts.find(x => x.id === T.queue[T.i]); const text = $('#sText').value, note = $('#sNote').value; pickImages(async files => { const ids = await addImages(files.slice(0, 10 - (p.shots || []).length)); p.shots = [...(p.shots || []), ...ids]; p.text = text; p.note = note; await savePost(p); render(); toast(plural(ids.length, 'screenshot') + ' added'); }); break; }
+    case 'sshot': { const p = posts.find(x => x.id === T.queue[T.i]); const text = $('#sText').value, note = $('#sNote').value; pickImages(async files => { const ids = await addImages(files.slice(0, 10 - (p.shots || []).length)); p.shots = [...(p.shots || []), ...ids]; p.text = text; p.note = note; await savePost(p); render(); toast(ids.length ? plural(ids.length, 'item') + ' added' : 'Nothing added'); }); break; }
     case 'sfile': sortStep(T, 'file', v); break;
     case 'sfilenew': { const p = posts.find(x => x.id === T.queue[T.i]); p.text = $('#sText').value.trim(); p.note = $('#sNote').value.trim(); await savePost(p); push({sheet: 'newfolder', forSort: true}); break; }
     case 'sskip': sortStep(T, 'skip'); break;
@@ -1029,12 +1087,13 @@ function handleShare() {
   history.replaceState(null, '', location.pathname);
   const info = parseLink(raw);
   S.welcomed = true; saveSettings();
-  push({sheet: 'quick', value: info ? info.url : raw.trim(), shareText: raw, focus: false});
+  push({sheet: 'quick', value: info ? info.url : raw.trim(), shareText: raw, focus: false, focusAuthor: true});
 }
 (async function start() {
   try {
     await dbOpen();
     [posts, folders] = await Promise.all([dbAll('posts'), dbAll('folders')]);
+    await new Promise(res => { const t = idb.transaction('images'); const rq = t.objectStore('images').openCursor(); rq.onsuccess = () => { const c = rq.result; if (c) { if (c.value.kind === 'video') kindOf.set(c.value.id, 'video'); c.continue(); } else res(); }; rq.onerror = () => res(); });
     const s = await dbGet('kv', 'settings'); S = {...DEFAULTS, ...(s ? s.value : {})};
     if (!folders.length && !s) { const seed = [['AI & Claude', 'blue'], ['Work tips', 'green'], ['Money', 'orange'], ['Read later', 'purple']]; for (let i = 0; i < seed.length; i++) await saveFolder({id: uid(), name: seed[i][0], color: seed[i][1], order: i, created: Date.now()}); await saveSettings(); }
     await purgeOld();
